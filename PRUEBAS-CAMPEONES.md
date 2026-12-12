@@ -7,7 +7,9 @@
 - [ ] Activar la cuenta propietaria autorizada.
 - [ ] Confirmar que el enlace de autenticación regresa a `admin.html`.
 - [ ] Invitar a los barberos y esperar que confirmen sus cuentas.
-- [ ] Registrar nombre y fotografía de cada barbero.
+- [ ] Registrar nombre y fotografía real de cada barbero.
+- [ ] Confirmar nombres, descripciones, duraciones y precios de los servicios; actualmente los precios están pendientes.
+- [ ] Revisar que las fotografías de galería y promociones sean material autorizado de Campeones; reemplazar las imágenes de muestra si corresponde.
 - [ ] Configurar horario general del negocio.
 - [ ] Configurar los siete días de horario de cada barbero.
 - [ ] Registrar los sillones y asignarlos desde el encargado.
