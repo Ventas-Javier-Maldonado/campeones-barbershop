@@ -50,6 +50,7 @@
 - [ ] El barbero ve su sillón al registrar entrada con el QR.
 - [ ] Reasignar un sillón cierra la asignación anterior.
 - [ ] El encargado libera el sillón al terminar el turno.
+- [ ] El historial conserva quién asignó y quién liberó cada sillón.
 - [ ] No se asigna un sillón inactivo ni un barbero sin cuenta confirmada.
 
 ### 4. Reservaciones
