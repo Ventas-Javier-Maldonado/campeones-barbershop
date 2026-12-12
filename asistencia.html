@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d1c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Campeones">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./images/campeones-barbershop.png">
 <title>Asistencia | Campeones Barber Shop</title>
 <style>
 :root{color-scheme:dark;--night:#080d1c;--panel:#101a36;--gold:#ffd400;--gold2:#fff05a;--cream:#f8f4e9;--muted:#b8bfd1;--line:rgba(255,240,90,.22)}
@@ -100,6 +105,14 @@ $("backLink").addEventListener("click",event=>{
 });
 $("logoutBtn").textContent="Finalizar";$("logoutBtn").onclick=async()=>{await supabase.auth.signOut();location.reload()};
 const {data:{session}}=await supabase.auth.getSession();if(session){user=session.user;try{await showProfile()}catch(e){say(e.message);await supabase.auth.signOut()}}
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js", { scope: "./" })
+      .catch(error => console.warn("No se pudo registrar el servicio web de Campeones:", error));
+  });
+}
 </script>
 </body>
 </html>
