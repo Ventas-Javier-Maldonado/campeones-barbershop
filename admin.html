@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101a36">
+<title>Administración | Campeones Barber Shop</title>
+<style>
+:root{color-scheme:dark;--night:#080d1c;--panel:#101a36;--panel2:#172447;--blue:#0759e8;--gold:#ffd400;--gold2:#fff05a;--cream:#f8f4e9;--muted:#b8bfd1;--line:rgba(255,240,90,.2);--red:#ef5964}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0,rgba(7,89,232,.2),transparent 35%),var(--night);color:var(--cream);font:14px Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.topline{height:5px;background:linear-gradient(90deg,#2879ff,#fff05a 34%,#ffd400 67%,#ef3340)}.wrap{width:min(1320px,calc(100% - 36px));margin:auto}.head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:14px}.brand img{width:62px;height:62px;object-fit:cover;border:1px solid var(--gold);border-radius:50%}.brand strong{display:block;font:700 22px Georgia,serif;letter-spacing:.02em}.brand small{display:block;margin-top:5px;color:var(--gold2);font-size:9px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.head-actions{display:flex;align-items:center;gap:10px}.muted{color:var(--muted)}.btn{border:1px solid var(--gold);background:linear-gradient(110deg,#fff56a,#ffd400);color:#17120a;padding:11px 15px;font-weight:900;font-size:10px;letter-spacing:.1em;text-transform:uppercase;border-radius:2px}.btn.secondary{background:transparent;color:var(--gold2);border-color:var(--line)}.btn.danger{background:transparent;color:#ff9ba2;border-color:rgba(255,120,130,.4)}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding:24px 0 60px}.side{display:flex;flex-direction:column;gap:6px;align-self:start;position:sticky;top:16px}.side button{text-align:left;padding:13px 14px;border:1px solid transparent;background:transparent;color:#d1d8e8;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.side button.active,.side button:hover{border-color:var(--line);background:linear-gradient(100deg,rgba(7,89,232,.25),rgba(255,212,0,.04));color:var(--gold2)}.main{min-width:0}.title{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}.title h1{margin:0;font:700 clamp(30px,4vw,42px) Georgia,serif}.title p{margin:8px 0 0;color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.panel,.stat{border:1px solid var(--line);background:linear-gradient(145deg,rgba(23,36,71,.92),rgba(12,17,34,.98));padding:18px;min-width:0}.stat small{color:#aeb8d0;font-size:9px;font-weight:850;letter-spacing:.14em;text-transform:uppercase}.stat strong{display:block;margin-top:10px;color:var(--gold2);font:700 32px Georgia,serif}.panel h2{margin:0 0 15px;font:700 22px Georgia,serif}.panel p{color:var(--muted);font-size:12px;line-height:1.6}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field.full{grid-column:1/-1}.field label{color:#d7deed;font-size:10px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}.field input,.field select,.field textarea{width:100%;min-height:42px;border:1px solid rgba(255,255,255,.15);background:#080e20;color:var(--cream);padding:10px 11px;outline:none;border-radius:2px}.field textarea{min-height:76px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.tablewrap{overflow:auto;border:1px solid var(--line)}table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:12px 13px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;font-size:11px;vertical-align:middle}th{color:var(--gold2);font-size:9px;letter-spacing:.12em;text-transform:uppercase;background:rgba(7,89,232,.12)}td{color:#e4e8f0}.pill{display:inline-block;padding:5px 8px;border:1px solid var(--line);color:var(--gold2);font-size:9px;text-transform:uppercase}.notice{padding:12px 14px;border:1px solid var(--line);background:rgba(7,89,232,.13);color:#dce5fa;font-size:12px;line-height:1.6;margin-bottom:16px}.error{border-color:rgba(239,89,100,.5);color:#ffb3b8}.hidden{display:none!important}.auth{width:min(480px,calc(100% - 32px));margin:7vh auto;padding:26px;border:1px solid var(--line);background:linear-gradient(145deg,#172447,#0b1020);box-shadow:0 24px 70px #0008}.auth h1{font:700 32px Georgia,serif;margin:0 0 8px}.auth .brand{margin-bottom:22px}.auth form{display:grid;gap:12px}.auth .btn{width:100%;margin-top:6px}.tabs-mobile{display:none}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);font-size:12px}.foot{padding:18px 0;border-top:1px solid var(--line);color:#8490aa;font-size:10px;display:flex;justify-content:space-between;gap:10px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.side button{padding:10px 8px;font-size:9px;text-align:center}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.wrap{width:min(100% - 24px,1320px)}.head{padding:14px 0}.brand img{width:48px;height:48px}.brand strong{font-size:17px}.head-actions .muted{display:none}.layout{padding-top:14px}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.grid,.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.title{align-items:start;flex-direction:column}.panel{padding:14px}.foot{flex-direction:column}.auth{margin:4vh auto;padding:20px}}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<section id="authScreen" class="auth">
+  <div class="brand"><img src="images/campeones-barbershop.png" alt=""><div><strong>Campeones Barber Shop</strong><small>Administración privada</small></div></div>
+  <div id="authNotice" class="notice">Acceso exclusivo para el equipo autorizado. La cuenta maestra se activa con el correo ventas.rodrigomaldonado@gmail.com.</div>
+  <form id="loginForm">
+    <div class="field"><label for="email">Correo electrónico</label><input id="email" type="email" autocomplete="username" required value="ventas.rodrigomaldonado@gmail.com"></div>
+    <div class="field"><label for="password">Contraseña</label><input id="password" type="password" autocomplete="current-password" required minlength="8"></div>
+    <button class="btn" type="submit">Iniciar sesión</button>
+  </form>
+  <form id="ownerForm" class="hidden">
+    <div class="field"><label for="ownerName">Nombre del propietario</label><input id="ownerName" required maxlength="100" value="Campeones Administrador"></div>
+    <div class="field"><label for="ownerEmail">Correo autorizado</label><input id="ownerEmail" type="email" required readonly value="ventas.rodrigomaldonado@gmail.com"></div>
+    <div class="field"><label for="ownerPassword">Crear contraseña (mínimo 8 caracteres)</label><input id="ownerPassword" type="password" minlength="8" required autocomplete="new-password"></div>
+    <button class="btn" type="submit">Activar cuenta propietaria</button>
+  </form>
+  <p id="authMessage" class="muted" role="status" aria-live="polite"></p>
+</section>
+<div id="appScreen" class="hidden">
+<header class="wrap head">
+  <div class="brand"><img src="images/campeones-barbershop.png" alt=""><div><strong>Campeones Barber Shop</strong><small>Panel de administración</small></div></div>
+  <div class="head-actions"><span id="currentEmail" class="muted"></span><button id="logoutBtn" class="btn secondary">Salir</button></div>
+</header>
+<div class="wrap layout">
+<nav class="side" id="sideNav">
+  <button data-view="resumen" class="active">Resumen</button><button data-view="citas">Reservaciones</button><button data-view="servicios">Servicios y precios</button><button data-view="barberos">Barberos</button><button data-view="horarios">Horarios</button><button data-view="promociones">Promociones</button><button data-view="galeria">Galería</button><button data-view="usuarios">Usuarios</button><button data-view="configuracion">Datos del negocio</button>
+</nav>
+<main id="main" class="main"></main>
+</div>
+<footer class="wrap foot"><strong>CAMPEONES BARBER SHOP</strong><span>Tradición · Actitud · Precisión</span></footer>
+</div>
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+const SUPABASE_URL="https://ifynwsgnhkbsvywrmcls.supabase.co";
+const SUPABASE_KEY="sb_publishable_IaK_sfPGtWQu3OMVMcUXQA_6nna6E91";
+const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+let currentUser=null, currentProfile=null, view="resumen", cache={};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const say=(msg,error=false)=>{ $("authMessage").textContent=msg; $("authMessage").classList.toggle("error",error); };
+const dateToday=()=>new Date().toLocaleDateString("en-CA",{timeZone:"America/Mexico_City"});
+async function loadProfile(){
+ const {data,error}=await supabase.from("bd_usuarios").select("*").eq("id",currentUser.id).maybeSingle();
+ if(error) throw error;
+ currentProfile=data;
+ if(!data){
+   $("loginForm").classList.add("hidden");$("ownerForm").classList.remove("hidden");
+   $("authNotice").textContent="La sesión está abierta, pero aún no existe un propietario. Solo el correo autorizado puede activar la cuenta maestra.";
+   $("authScreen").classList.remove("hidden");$("appScreen").classList.add("hidden");
+   return false;
+ }
+ if(!data.activo||!["propietario","administrador"].includes(data.rol)) throw new Error("Tu cuenta no tiene permisos administrativos.");
+ $("currentEmail").textContent=data.email+" · "+data.rol;
+ $("authScreen").classList.add("hidden");$("appScreen").classList.remove("hidden");
+ await render();
+ return true;
+}
+async function start(){
+ const {data:{session}}=await supabase.auth.getSession();
+ if(session){currentUser=session.user;try{await loadProfile()}catch(e){say(e.message,true)}}
+}
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();say("Verificando acceso…");
+ const {data,error}=await supabase.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+ if(error){say(error.message,true);return}
+ currentUser=data.user;try{await loadProfile()}catch(err){say(err.message,true)}
+});
+$("ownerForm").addEventListener("submit",async e=>{
+ e.preventDefault();say("Activando cuenta propietaria…");
+ const email=$("ownerEmail").value.trim().toLowerCase();
+ if(email!=="ventas.rodrigomaldonado@gmail.com"){say("Correo no autorizado.",true);return}
+ const {data,error}=await supabase.auth.signUp({email,password:$("ownerPassword").value,options:{data:{full_name:$("ownerName").value.trim()}}});
+ if(error){say(error.message,true);return}
+ if(!data.session){say("Supabase requiere confirmar el correo. Revisa la bandeja de entrada; después inicia sesión para activar el perfil propietario.");$("loginForm").classList.remove("hidden");$("ownerForm").classList.add("hidden");return}
+ currentUser=data.user;
+ const {error:rpcError}=await supabase.rpc("bd_registrar_propietario");
+ if(rpcError){say(rpcError.message,true);return}
+ await loadProfile();
+});
+$("logoutBtn").addEventListener("click",async()=>{await supabase.auth.signOut();location.reload()});
+$("sideNav").addEventListener("click",async e=>{
+ const btn=e.target.closest("button[data-view]");if(!btn)return;
+ view=btn.dataset.view;
+ $("sideNav").querySelectorAll("button").forEach(b=>b.classList.toggle("active",b===btn));
+ await render();
+});
+function header(title,desc,action=""){return '<div class="title"><div><h1>'+title+'</h1><p>'+desc+'</p></div>'+action+'</div>'}
+function table(headers,rows){if(!rows.length)return '<div class="empty">Todavía no hay registros.</div>';return '<div class="tablewrap"><table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join("")+'</tr></thead><tbody>'+rows.join("")+'</tbody></table></div>'}
+async function render(){
+ $("main").innerHTML='<div class="notice">Cargando información…</div>';
+ if(view==="resumen") await resumen();
+ if(view==="citas") await citas();
+ if(view==="servicios") await servicios();
+ if(view==="barberos") await barberos();
+ if(view==="horarios") await horarios();
+ if(view==="promociones") await promociones();
+ if(view==="galeria") await galeria();
+ if(view==="usuarios") await usuarios();
+ if(view==="configuracion") await configuracion();
+}
+async function resumen(){
+ const today=dateToday();
+ const [a,b,c,d]=await Promise.all([
+  supabase.from("bd_citas").select("id,estado",{count:"exact",head:true}).eq("fecha",today),
+  supabase.from("bd_citas").select("id",{count:"exact",head:true}).eq("fecha",today).eq("estado","pendiente"),
+  supabase.from("bd_servicios").select("id",{count:"exact",head:true}).eq("activo",true),
+  supabase.from("bd_barberos").select("id",{count:"exact",head:true}).eq("activo",true)
+ ]);
+ $("main").innerHTML=header("Resumen","Actividad de Campeones · "+today)+
+ '<div class="grid"><div class="stat"><small>Citas de hoy</small><strong>'+(a.count??0)+'</strong></div><div class="stat"><small>Pendientes</small><strong>'+(b.count??0)+'</strong></div><div class="stat"><small>Servicios activos</small><strong>'+(c.count??0)+'</strong></div><div class="stat"><small>Barberos activos</small><strong>'+(d.count??0)+'</strong></div></div>'+
+ '<div class="panel" style="margin-top:16px"><h2>Control de la barbería</h2><p>Administra reservaciones, servicios, personal, horarios, promociones, fotografías y datos de contacto desde este espacio privado.</p><div class="actions"><button class="btn" data-go="citas">Ver reservaciones</button><button class="btn secondary" data-go="horarios">Configurar horarios</button></div></div>';
+ $("main").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{view=b.dataset.go;render()});
+}
+async function citas(){
+ const {data,error}=await supabase.from("bd_citas").select("id,cliente_nombre,cliente_telefono,fecha,hora_inicio,hora_fin,estado,bd_servicios(nombre),bd_barberos(nombre)").order("fecha",{ascending:false}).order("hora_inicio",{ascending:true}).limit(150);
+ if(error){$("main").innerHTML=header("Reservaciones","Consulta y organiza las citas.")+'<div class="notice error">'+esc(error.message)+'</div>';return}
+ const rows=(data||[]).map(x=>'<tr><td>'+esc(x.fecha)+' '+esc(String(x.hora_inicio).slice(0,5))+'</td><td>'+esc(x.cliente_nombre)+'<br><span class="muted">'+esc(x.cliente_telefono)+'</span></td><td>'+esc(x.bd_servicios?.nombre||"Servicio")+'</td><td>'+esc(x.bd_barberos?.nombre||"Sin asignar")+'</td><td><select data-state="'+x.id+'" class="state"><option '+(x.estado==="pendiente"?"selected":"")+' value="pendiente">Pendiente</option><option '+(x.estado==="confirmada"?"selected":"")+' value="confirmada">Confirmada</option><option '+(x.estado==="completada"?"selected":"")+' value="completada">Completada</option><option '+(x.estado==="no_asistio"?"selected":"")+' value="no_asistio">No asistió</option><option '+(x.estado==="cancelada"?"selected":"")+' value="cancelada">Cancelada</option></select></td></tr>');
+ $("main").innerHTML=header("Reservaciones","Confirma, organiza y actualiza las citas.")+table(["Fecha y hora","Cliente","Servicio","Barbero","Estado"],rows);
+ $("main").querySelectorAll(".state").forEach(s=>s.onchange=async()=>{const {error}=await supabase.from("bd_citas").update({estado:s.value}).eq("id",s.dataset.state);if(error)alert(error.message)});
+}
+async function servicios(){
+ const {data,error}=await supabase.from("bd_servicios").select("*").order("orden");
+ const rows=(data||[]).map(x=>'<tr><td>'+esc(x.nombre)+'</td><td>'+esc(x.categoria)+'</td><td>'+(x.precio==null?"Por definir":"$"+x.precio)+'</td><td>'+x.duracion_minutos+' min</td><td><button class="btn secondary" data-edit="'+x.id+'">Editar</button> <button class="btn danger" data-toggle="'+x.id+'" data-active="'+x.activo+'">'+(x.activo?"Desactivar":"Activar")+'</button></td></tr>');
+ $("main").innerHTML=header("Servicios y precios","Actualiza el catálogo sin alterar el diseño público.")+(error?'<div class="notice error">'+esc(error.message)+'</div>':'')+
+ '<div class="panel"><h2 id="serviceFormTitle">Agregar servicio</h2><form id="serviceForm" class="formgrid"><input type="hidden" id="serviceId"><div class="field"><label>Nombre</label><input id="serviceName" required maxlength="100"></div><div class="field"><label>Categoría</label><select id="serviceCategory"><option>Cabello</option><option>Barba</option><option>Cuidado</option></select></div><div class="field"><label>Precio (MXN)</label><input id="servicePrice" type="number" min="0" step=".01" placeholder="Dejar vacío si no está definido"></div><div class="field"><label>Duración (minutos)</label><input id="serviceDuration" type="number" min="5" max="360" value="30" required></div><div class="field full"><label>Descripción</label><textarea id="serviceDescription"></textarea></div><div class="field full"><button class="btn">Guardar servicio</button></div></form></div><div class="panel" style="margin-top:16px"><h2>Catálogo actual</h2>'+table(["Servicio","Categoría","Precio","Duración","Acciones"],rows)+'</div>';
+ $("serviceForm").onsubmit=async e=>{e.preventDefault();const id=$("serviceId").value;const v={nombre:$("serviceName").value.trim(),categoria:$("serviceCategory").value,precio:$("servicePrice").value===""?null:Number($("servicePrice").value),duracion_minutos:Number($("serviceDuration").value),descripcion:$("serviceDescription").value};const q=id?supabase.from("bd_servicios").update(v).eq("id",id):supabase.from("bd_servicios").insert(v);const {error}=await q;if(error)alert(error.message);else render()};
+ $("main").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{const x=data.find(a=>a.id===b.dataset.edit);$("serviceId").value=x.id;$("serviceName").value=x.nombre;$("serviceCategory").value=x.categoria;$("servicePrice").value=x.precio??"";$("serviceDuration").value=x.duracion_minutos;$("serviceDescription").value=x.descripcion??"";$("serviceFormTitle").textContent="Editar servicio";$("serviceForm").scrollIntoView({behavior:"smooth"})});
+ $("main").querySelectorAll("[data-toggle]").forEach(b=>b.onclick=async()=>{const {error}=await supabase.from("bd_servicios").update({activo:b.dataset.active!=="true"}).eq("id",b.dataset.toggle);if(error)alert(error.message);else render()});
+}
+async function barberos(){
+ const {data,error}=await supabase.from("bd_barberos").select("*").order("orden");
+ const rows=(data||[]).map(x=>'<tr><td>'+esc(x.nombre)+'</td><td>'+esc(x.descripcion||"")+'</td><td>'+(x.activo?"Activo":"Inactivo")+'</td><td><button class="btn danger" data-toggle="'+x.id+'" data-active="'+x.activo+'">'+(x.activo?"Desactivar":"Activar")+'</button></td></tr>');
+ $("main").innerHTML=header("Barberos","Administra el equipo que atiende las reservaciones.")+'<div class="panel"><h2>Agregar barbero</h2><form id="barberForm" class="formgrid"><div class="field"><label>Nombre</label><input id="barberName" required maxlength="100"></div><div class="field"><label>Descripción</label><input id="barberDesc" maxlength="180"></div><div class="field full"><button class="btn">Agregar barbero</button></div></form></div><div class="panel" style="margin-top:16px"><h2>Equipo</h2>'+table(["Nombre","Descripción","Estado","Acción"],rows)+'</div>';
+ $("barberForm").onsubmit=async e=>{e.preventDefault();const {error}=await supabase.from("bd_barberos").insert({nombre:$("barberName").value.trim(),descripcion:$("barberDesc").value.trim()});if(error)alert(error.message);else render()};
+ $("main").querySelectorAll("[data-toggle]").forEach(b=>b.onclick=async()=>{const {error}=await supabase.from("bd_barberos").update({activo:b.dataset.active!=="true"}).eq("id",b.dataset.toggle);if(error)alert(error.message);else render()});
+}
+async function horarios(){
+ const {data}=await supabase.from("bd_horarios").select("*").order("dia_semana");
+ const names=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+ const rows=names.map((n,i)=>{const x=(data||[]).find(r=>r.dia_semana===i)||{};return '<tr><td>'+n+'</td><td><input type="time" data-open="'+i+'" value="'+(x.hora_inicio||"")+'"></td><td><input type="time" data-close="'+i+'" value="'+(x.hora_fin||"")+'"></td><td><input type="checkbox" data-closed="'+i+'" '+(x.cerrado!==false?"checked":"")+'></td></tr>'});
+ $("main").innerHTML=header("Horarios","Configura los días y horas reales de atención.")+'<div class="notice">Los días están cerrados inicialmente para evitar aceptar citas fuera del horario real. Configura aquí los horarios antes de publicar reservaciones.</div>'+table(["Día","Abre","Cierra","Cerrado"],rows)+'<div class="actions"><button id="saveHours" class="btn">Guardar horarios</button></div>';
+ $("saveHours").onclick=async()=>{for(let i=0;i<7;i++){const closed=$("main").querySelector('[data-closed="'+i+'"]').checked;const open=$("main").querySelector('[data-open="'+i+'"]').value;const close=$("main").querySelector('[data-close="'+i+'"]').value;if(!closed&&(!open||!close||close<=open)){alert("Revisa las horas de "+names[i]);return}const {error}=await supabase.from("bd_horarios").upsert({dia_semana:i,cerrado:closed,hora_inicio:closed?null:open,hora_fin:closed?null:close},{onConflict:"dia_semana"});if(error){alert(error.message);return}}alert("Horarios guardados.")};
+}
+async function promociones(){
+ const {data}=await supabase.from("bd_promociones").select("*").order("orden");
+ const rows=(data||[]).map(x=>'<tr><td>'+esc(x.titulo)+'</td><td>'+esc(x.fecha_inicio||"—")+' / '+esc(x.fecha_fin||"—")+'</td><td>'+(x.activo?"Activa":"Inactiva")+'</td><td><button class="btn danger" data-toggle="'+x.id+'" data-active="'+x.activo+'">'+(x.activo?"Desactivar":"Activar")+'</button></td></tr>');
+ $("main").innerHTML=header("Promociones","Administra campañas, imágenes y videos.")+'<div class="panel"><h2>Nueva promoción</h2><form id="promoForm" class="formgrid"><div class="field"><label>Título</label><input id="promoTitle" required></div><div class="field"><label>Imagen o video (URL)</label><input id="promoMedia" placeholder="URL pública"></div><div class="field"><label>Inicio</label><input id="promoStart" type="date"></div><div class="field"><label>Fin</label><input id="promoEnd" type="date"></div><div class="field full"><label>Descripción</label><textarea id="promoDesc"></textarea></div><div class="field full"><button class="btn">Guardar promoción</button></div></form></div><div class="panel" style="margin-top:16px"><h2>Promociones</h2>'+table(["Promoción","Vigencia","Estado","Acción"],rows)+'</div>';
+ $("promoForm").onsubmit=async e=>{e.preventDefault();const url=$("promoMedia").value.trim();const v={titulo:$("promoTitle").value.trim(),descripcion:$("promoDesc").value,fecha_inicio:$("promoStart").value||null,fecha_fin:$("promoEnd").value||null};if(url.match(/\.mp4($|\?)/i))v.video_url=url;else if(url)v.imagen_url=url;const {error}=await supabase.from("bd_promociones").insert(v);if(error)alert(error.message);else render()};
+ $("main").querySelectorAll("[data-toggle]").forEach(b=>b.onclick=async()=>{const {error}=await supabase.from("bd_promociones").update({activo:b.dataset.active!=="true"}).eq("id",b.dataset.toggle);if(error)alert(error.message);else render()});
+}
+async function galeria(){
+ const {data}=await supabase.from("bd_galeria").select("*").order("tipo").order("orden");
+ const rows=(data||[]).map(x=>'<tr><td>'+esc(x.titulo)+'</td><td>'+esc(x.tipo)+'</td><td><a href="'+esc(x.imagen_url)+'" target="_blank" rel="noreferrer">Ver archivo</a></td><td><button class="btn danger" data-toggle="'+x.id+'" data-active="'+x.activo+'">'+(x.activo?"Ocultar":"Mostrar")+'</button></td></tr>');
+ $("main").innerHTML=header("Galería","Sube fotografías de trabajos y del espacio.")+'<div class="panel"><h2>Agregar fotografía</h2><form id="galleryForm" class="formgrid"><div class="field"><label>Título</label><input id="galleryTitle" required></div><div class="field"><label>Sección</label><select id="galleryType"><option value="servicios">Trabajos y servicios</option><option value="barberia">La barbería</option></select></div><div class="field full"><label>Archivo de imagen</label><input id="galleryFile" type="file" accept="image/png,image/jpeg,image/webp" required></div><div class="field full"><button class="btn">Subir fotografía</button></div></form></div><div class="panel" style="margin-top:16px"><h2>Fotografías registradas</h2>'+table(["Título","Sección","Archivo","Visibilidad"],rows)+'</div>';
+ $("galleryForm").onsubmit=async e=>{e.preventDefault();const file=$("galleryFile").files[0];if(!file)return;if(file.size>10*1024*1024){alert("El archivo supera 10 MB.");return}const ext=file.name.split(".").pop().toLowerCase();const path=Date.now()+"-"+crypto.randomUUID()+"."+ext;const {error:upError}=await supabase.storage.from("campeones-media").upload(path,file,{upsert:false,contentType:file.type});if(upError){alert(upError.message);return}const {data:pub}=supabase.storage.from("campeones-media").getPublicUrl(path);const {error}=await supabase.from("bd_galeria").insert({titulo:$("galleryTitle").value.trim(),tipo:$("galleryType").value,imagen_url:pub.publicUrl});if(error)alert(error.message);else render()};
+ $("main").querySelectorAll("[data-toggle]").forEach(b=>b.onclick=async()=>{const {error}=await supabase.from("bd_galeria").update({activo:b.dataset.active!=="true"}).eq("id",b.dataset.toggle);if(error)alert(error.message);else render()});
+}
+async function usuarios(){
+ const {data,error}=await supabase.from("bd_usuarios").select("id,email,nombre,rol,activo").order("created_at");
+ const rows=(data||[]).map(x=>'<tr><td>'+esc(x.nombre)+'</td><td>'+esc(x.email)+'</td><td>'+esc(x.rol)+'</td><td>'+(x.activo?"Activo":"Inactivo")+'</td><td>'+(x.rol==="propietario"?"Cuenta maestra":'<button class="btn secondary" data-user="'+x.id+'" data-active="'+x.activo+'">'+(x.activo?"Desactivar":"Activar")+'</button>')+'</td></tr>');
+ $("main").innerHTML=header("Usuarios y accesos","Invita colaboradores y controla su acceso.")+(error?'<div class="notice error">'+esc(error.message)+'</div>':'')+'<div class="panel"><h2>Invitar usuario</h2><form id="userForm" class="formgrid"><div class="field"><label>Nombre</label><input id="userName" required></div><div class="field"><label>Correo</label><input id="userEmail" type="email" required></div><div class="field"><label>Rol</label><select id="userRole"><option value="barbero">Barbero</option><option value="recepcionista">Recepcionista</option><option value="administrador">Administrador</option></select></div><div class="field"><button class="btn">Enviar invitación</button></div></form></div><div class="panel" style="margin-top:16px"><h2>Usuarios registrados</h2>'+table(["Nombre","Correo","Rol","Estado","Acción"],rows)+'</div>';
+ $("userForm").onsubmit=async e=>{e.preventDefault();const {data:{session}}=await supabase.auth.getSession();const {data,error}=await supabase.functions.invoke("campeones-invitar-usuario",{body:{nombre:$("userName").value.trim(),email:$("userEmail").value.trim(),rol:$("userRole").value}});if(error){alert(error.message);return}if(data?.error){alert(data.error);return}alert("Invitación enviada a "+data.email);render()};
+ $("main").querySelectorAll("[data-user]").forEach(b=>b.onclick=async()=>{const {error}=await supabase.from("bd_usuarios").update({activo:b.dataset.active!=="true"}).eq("id",b.dataset.user);if(error)alert(error.message);else render()});
+}
+async function configuracion(){
+ const {data}=await supabase.from("bd_configuracion").select("*").eq("id",true).single();
+ $("main").innerHTML=header("Datos del negocio","Información de contacto que utiliza el sitio público.")+'<div class="panel"><form id="configForm" class="formgrid"><div class="field"><label>Nombre comercial</label><input id="cfgName" value="'+esc(data?.nombre||"")+'"></div><div class="field"><label>Teléfono</label><input id="cfgPhone" value="'+esc(data?.telefono||"")+'"></div><div class="field"><label>Móvil</label><input id="cfgMobile" value="'+esc(data?.movil||"")+'"></div><div class="field"><label>Facebook</label><input id="cfgFacebook" value="'+esc(data?.facebook_url||"")+'"></div><div class="field full"><label>Dirección</label><input id="cfgAddress" value="'+esc(data?.direccion||"")+'"></div><div class="field full"><label>Horario público (texto)</label><textarea id="cfgHours">'+esc(data?.horario_publico||"")+'</textarea></div><div class="field full"><button class="btn">Guardar datos</button></div></form></div>';
+ $("configForm").onsubmit=async e=>{e.preventDefault();const {error}=await supabase.from("bd_configuracion").upsert({id:true,nombre:$("cfgName").value.trim(),telefono:$("cfgPhone").value.trim(),movil:$("cfgMobile").value.trim(),facebook_url:$("cfgFacebook").value.trim(),direccion:$("cfgAddress").value.trim(),horario_publico:$("cfgHours").value.trim()},{onConflict:"id"});if(error)alert(error.message);else alert("Datos guardados.")};
+}
+supabase.auth.onAuthStateChange((_event,session)=>{if(session&&!currentUser){currentUser=session.user;loadProfile().catch(e=>say(e.message,true))}});
+start();
+</script>
+</body>
+</html>
