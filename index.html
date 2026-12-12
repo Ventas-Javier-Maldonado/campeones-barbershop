@@ -609,7 +609,6 @@
         if(facebook && c.facebook_url)facebook.href=c.facebook_url;
       }
       if(!hours.error) window.__campeonesHours=hours.data||[];
-      if(!arguments.length && false) console.log("");
       if(!barberResult.error) { barbers=barberResult.data||[]; renderBarbers(); }
       if(!barbers.length) barberChoices.innerHTML='<div class="muted">El equipo se está preparando. Contacta a la barbería para reservar.</div>';
     }
@@ -637,6 +636,7 @@
     dateInput.addEventListener("change",loadAvailableSlots);
     form.addEventListener("submit",async event=>{
       event.preventDefault();
+      if(!timeSelect.value){status.textContent="Selecciona un horario disponible antes de enviar.";return}
       status.textContent="Enviando solicitud…";
       const fd=new FormData(form);
       const {data,error}=await db.rpc("bd_crear_cita_publica",{
