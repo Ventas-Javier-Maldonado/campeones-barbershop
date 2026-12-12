@@ -608,7 +608,8 @@
         const address=document.querySelector('a[href*="maps.google.com"]');
         if(address && c.direccion){address.href="https://maps.google.com/?q="+encodeURIComponent(c.direccion);address.textContent=c.direccion;}
         const facebook=document.querySelector(".contact-action");
-        if(facebook && c.facebook_url)facebook.href=c.facebook_url;
+        const facebookUrl=safeHttpsUrl(c.facebook_url);
+        if(facebook && facebookUrl)facebook.href=facebookUrl;
       }
       if(!hours.error) window.__campeonesHours=hours.data||[];
       if(!barberResult.error) { barbers=barberResult.data||[]; renderBarbers(); }
