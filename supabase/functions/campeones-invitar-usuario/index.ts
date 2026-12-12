@@ -55,7 +55,8 @@ Deno.serve(async (req: Request) => {
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return reply({ error: "Correo no válido." }, 400);
     if (nombre.length < 2 || nombre.length > 100) return reply({ error: "Escribe un nombre válido." }, 400);
-    if (!["administrador", "encargado", "barbero", "recepcionista"].includes(rol)) return reply({ error: "Rol no permitido." }, 400);
+    const allowedRoles = owner.rol === "propietario" ? ["administrador", "encargado", "barbero", "recepcionista"] : ["encargado", "barbero", "recepcionista"];
+    if (!allowedRoles.includes(rol)) return reply({ error: "Solo el propietario puede invitar a otro administrador." }, 403);
 
     const { data: invitation, error: inviteError } = await adminClient.auth.admin.inviteUserByEmail(email, {
       data: { full_name: nombre },
