@@ -560,7 +560,7 @@
       if(!services.error && services.data?.length) {
         serviceSelect.innerHTML='<option value="" disabled selected>Selecciona un servicio</option>'+services.data.map(s=>'<option value="'+s.id+'">'+escapeText(s.nombre)+'</option>').join("");
         const grid=document.getElementById("serviceGrid");
-        if(grid) grid.innerHTML=services.data.map((s,i)=>'<article class="service-card"><div class="service-index"><span>Campeones · '+String(i+1).padStart(2,"0")+'</span><b>✦</b></div><h3>'+s.nombre+'</h3><p>'+(s.descripcion||"Consulta disponibilidad.")+'</p><span class="service-link">'+(s.precio==null?"Consultar precio":"$"+Number(s.precio).toFixed(2)+" MXN")+'</span></article>').join("");
+        if(grid) grid.innerHTML=services.data.map((s,i)=>'<article class="service-card"><div class="service-index"><span>Campeones · '+String(i+1).padStart(2,"0")+'</span><b>✦</b></div><h3>'+escapeText(s.nombre)+'</h3><p>'+escapeText(s.descripcion||"Consulta disponibilidad.")+'</p><span class="service-link">'+(s.precio==null?"Consultar precio":"$"+Number(s.precio).toFixed(2)+" MXN")+'</span></article>').join("");
       }
       if(!gallery.error && gallery.data?.length) {
         const groups={servicios:[],barberia:[]};
