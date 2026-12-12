@@ -138,7 +138,7 @@ async function resumen(){
  $("main").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{view=b.dataset.go;render()});
 }
 async function citas(){
- const {data:barbers}=await supabase.from("bd_barberos").select("id,nombre").eq("activo",true).order("orden");
+ const {data:barbers}=await supabase.from("bd_barberos").select("id,nombre").eq("activo",true).not("usuario_id","is",null).not("foto_url","is",null).order("orden");
  const barberOptions='<option value="">Cualquier barbero</option>'+(barbers||[]).map(b=>'<option value="'+b.id+'">'+esc(b.nombre)+'</option>').join("");
  $("main").innerHTML=header("Calendario de reservaciones","Consulta la semana y administra citas por barbero.")+'<div class="actions" style="margin:0 0 14px;align-items:end"><button id="weekBack" class="btn secondary">Semana anterior</button><button id="weekToday" class="btn secondary">Hoy</button><button id="weekNext" class="btn secondary">Semana siguiente</button><div class="field" style="min-width:180px"><label>Ir a fecha</label><input id="calendarDate" type="date" value="'+dateToday()+'"></div><button id="calendarWhatsApp" class="btn">Procesar avisos WhatsApp</button></div><div id="calendarNotice" class="notice">Cargando calendario…</div><div id="calendarWeek" class="calendar-week"></div>';
  const fmt=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
@@ -235,7 +235,7 @@ async function sillones(){
  const [{data:chairs,error},{data:assignments},{data:barbers}]=await Promise.all([
   supabase.from("bd_sillones").select("*").order("orden"),
   supabase.from("bd_asignaciones_sillones").select("id,sillon_id,barbero_id,asignado_at,bd_barberos(nombre)").is("liberado_at",null),
-  supabase.from("bd_barberos").select("id,nombre").eq("activo",true).order("orden")
+  supabase.from("bd_barberos").select("id,nombre").eq("activo",true).not("usuario_id","is",null).not("foto_url","is",null).order("orden")
  ]);
  const active=new Map((assignments||[]).map(x=>[x.sillon_id,x]));
  const options='<option value="">Selecciona barbero</option>'+(barbers||[]).map(b=>'<option value="'+b.id+'">'+esc(b.nombre)+'</option>').join("");
