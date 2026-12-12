@@ -123,6 +123,16 @@
     .booking-field input:focus,.booking-field select:focus { border-color: var(--gold-light); box-shadow: 0 0 0 3px rgba(255,198,41,.13); }
     .booking-submit { grid-column: 1/-1; min-height: 52px; margin-top: 4px; border: 0; color: #17120a; background: linear-gradient(100deg,#fff08a,#ffc629 60%,#ff9d24); box-shadow: 0 8px 24px rgba(255,190,27,.23); cursor: pointer; font-size: 10px; font-weight: 950; letter-spacing: .16em; text-transform: uppercase; }
     .booking-note { margin: 12px 0 0; color: #9faac2; font-size: 9px; line-height: 1.6; text-align: center; }
+    .barber-choice-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+    .barber-choice { min-width: 0; padding: 10px 8px; border: 1px solid rgba(207,219,255,.22); background: #0b1328; color: #fff; cursor: pointer; text-align: center; }
+    .barber-choice.selected { border-color: var(--gold-light); box-shadow: 0 0 0 2px rgba(255,198,41,.13); }
+    .barber-choice img,.barber-placeholder { display: block; width: 62px; height: 62px; margin: 0 auto 8px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(255,212,0,.55); }
+    .barber-placeholder { display: grid; place-items: center; color: var(--gold-light); font: 700 20px Georgia,serif; }
+    .barber-choice strong { display: block; font-size: 10px; line-height: 1.35; }
+    .barber-choice small { display: block; margin-top: 4px; color: var(--gold-light); font-size: 8px; }
+    .booking-field.full { grid-column: 1/-1; }
+    @media(max-width:560px) { .barber-choice-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+
     .booking-status { min-height: 18px; margin: 9px 0 0; color: var(--gold-light); font-size: 11px; font-weight: 750; text-align: center; }
     .about { padding: 82px 0; background: linear-gradient(110deg,#f4f0e5,#e8edf9); color: #141a2a; }
     .about-grid { display: grid; grid-template-columns: 270px 1fr; align-items: center; gap: 55px; }
@@ -433,13 +443,14 @@
           <h3>Agenda tu corte</h3>
           <p>Cuéntanos qué servicio buscas.</p>
           <form class="booking-form" id="bookingForm">
+            <div class="booking-field"><label for="bookingService">Servicio</label><select id="bookingService" name="service" required><option value="" disabled selected>Selecciona un servicio</option></select></div>
             <div class="booking-field"><label for="bookingDate">Fecha</label><input id="bookingDate" name="date" type="date" required></div>
-            <div class="booking-field"><label for="bookingTime">Hora</label><input id="bookingTime" name="time" type="time" step="1800" required></div>
             <div class="booking-field"><label for="bookingName">Nombre</label><input id="bookingName" name="name" type="text" autocomplete="name" required maxlength="100"></div>
             <div class="booking-field"><label for="bookingPhone">Teléfono</label><input id="bookingPhone" name="phone" type="tel" autocomplete="tel" required maxlength="25"></div>
             <div class="booking-field"><label for="bookingEmail">Correo (opcional)</label><input id="bookingEmail" name="email" type="email" autocomplete="email"></div>
             <div class="booking-field"><label for="bookingNotes">Notas (opcional)</label><input id="bookingNotes" name="notes" type="text" maxlength="300"></div>
-            <div class="booking-field" style="grid-column:1/-1"><label for="bookingService">Tipo de corte o servicio</label><select id="bookingService" name="service" required></select></div>
+            <div class="booking-field full"><label>Elige a tu barbero</label><div id="barberChoices" class="barber-choice-grid"><div class="muted">Cargando equipo…</div></div></div>
+            <div class="booking-field full"><label for="bookingTime">Horarios disponibles</label><select id="bookingTime" name="time" required disabled><option value="">Selecciona primero servicio y fecha</option></select></div>
             <button class="booking-submit" type="submit">Solicitar reservación <span aria-hidden="true">✦</span></button>
           </form>
           <p class="booking-note">Tu solicitud quedará pendiente hasta que el equipo confirme la cita.</p>
@@ -536,6 +547,11 @@
     const form = document.getElementById("bookingForm");
     const status = document.getElementById("bookingStatus");
     const serviceSelect = document.getElementById("bookingService");
+    const dateInput = document.getElementById("bookingDate");
+    const timeSelect = document.getElementById("bookingTime");
+    const barberChoices = document.getElementById("barberChoices");
+    let selectedBarberId = null;
+    let barbers = [];
     const escapeText = value => String(value ?? "").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
     const navButton = document.querySelector(".menu-toggle");
     const nav = document.getElementById("mainNav");
@@ -550,12 +566,13 @@
       if(navButton) navButton.textContent="Menú";
     }));
     async function loadPublicContent() {
-      const [services, promos, gallery, config, hours] = await Promise.all([
+      const [services, promos, gallery, config, hours, barberResult] = await Promise.all([
         db.from("bd_servicios").select("id,nombre,categoria,descripcion,precio,duracion_minutos").eq("activo",true).order("orden"),
         db.from("bd_promociones").select("titulo,descripcion,imagen_url,video_url").eq("activo",true).order("orden"),
         db.from("bd_galeria").select("titulo,tipo,imagen_url").eq("activo",true).order("orden"),
         db.from("bd_configuracion").select("*").eq("id",true).maybeSingle(),
-        db.from("bd_horarios").select("dia_semana,hora_inicio,hora_fin,cerrado")
+        db.from("bd_horarios").select("dia_semana,hora_inicio,hora_fin,cerrado"),
+        db.from("bd_barberos").select("id,nombre,foto_url").eq("activo",true).order("orden")
       ]);
       if(!services.error && services.data?.length) {
         serviceSelect.innerHTML='<option value="" disabled selected>Selecciona un servicio</option>'+services.data.map(s=>'<option value="'+s.id+'">'+escapeText(s.nombre)+'</option>').join("");
@@ -592,9 +609,32 @@
         if(facebook && c.facebook_url)facebook.href=c.facebook_url;
       }
       if(!hours.error) window.__campeonesHours=hours.data||[];
+      if(!arguments.length && false) console.log("");
+      if(!barberResult.error) { barbers=barberResult.data||[]; renderBarbers(); }
+      if(!barbers.length) barberChoices.innerHTML='<div class="muted">El equipo se está preparando. Contacta a la barbería para reservar.</div>';
     }
     const localToday=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
-    document.getElementById("bookingDate").min=localToday;
+    dateInput.min=localToday;
+    function renderBarbers(){
+      const cards=['<button type="button" class="barber-choice '+(!selectedBarberId?'selected':'')+'" data-barber=""><span class="barber-placeholder">★</span><strong>Cualquier barbero</strong><small>El primero disponible</small></button>'];
+      barbers.forEach(b=>cards.push('<button type="button" class="barber-choice '+(selectedBarberId===b.id?'selected':'')+'" data-barber="'+b.id+'">'+(b.foto_url?'<img src="'+escapeText(b.foto_url)+'" alt="'+escapeText(b.nombre)+'">':'<span class="barber-placeholder">'+escapeText(b.nombre.split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase())+'</span>')+'<strong>'+escapeText(b.nombre)+'</strong><small>Barbero</small></button>'));
+      barberChoices.innerHTML=cards.join("");
+      barberChoices.querySelectorAll("[data-barber]").forEach(btn=>btn.onclick=()=>{selectedBarberId=btn.dataset.barber||null;renderBarbers();loadAvailableSlots()});
+    }
+    async function loadAvailableSlots(){
+      const serviceId=serviceSelect.value,date=dateInput.value;
+      timeSelect.disabled=true;
+      if(!serviceId||!date){timeSelect.innerHTML='<option value="">Selecciona servicio y fecha</option>';return}
+      timeSelect.innerHTML='<option value="">Consultando disponibilidad…</option>';
+      const {data,error}=await db.rpc("bd_disponibilidad_barberos",{p_fecha:date,p_servicio_id:serviceId,p_barbero_id:selectedBarberId});
+      if(error){timeSelect.innerHTML='<option value="">No se pudo consultar</option>';status.textContent=error.message;return}
+      const slots=[...new Set((data||[]).map(x=>String(x.hora_inicio).slice(0,5)))].sort();
+      if(!slots.length){timeSelect.innerHTML='<option value="">No hay horarios libres</option>';return}
+      timeSelect.innerHTML='<option value="" disabled selected>Selecciona un horario</option>'+slots.map(h=>'<option value="'+h+'">'+h+'</option>').join("");
+      timeSelect.disabled=false;
+    }
+    serviceSelect.addEventListener("change",loadAvailableSlots);
+    dateInput.addEventListener("change",loadAvailableSlots);
     form.addEventListener("submit",async event=>{
       event.preventDefault();
       status.textContent="Enviando solicitud…";
@@ -606,12 +646,17 @@
         p_servicio_id:fd.get("service"),
         p_fecha:fd.get("date"),
         p_hora:fd.get("time"),
-        p_notas:String(fd.get("notes")||"").trim()
+        p_notas:String(fd.get("notes")||"").trim(),
+        p_barbero_id:selectedBarberId
       });
       if(error){status.textContent=error.message;return;}
       status.textContent="Recibimos tu solicitud. La barbería se comunicará contigo para confirmar la cita.";
       form.reset();
-      document.getElementById("bookingDate").min=localToday;
+      selectedBarberId=null;
+      renderBarbers();
+      dateInput.min=localToday;
+      timeSelect.disabled=true;
+      timeSelect.innerHTML='<option value="">Selecciona servicio y fecha</option>';
     });
     loadPublicContent();
   </script>
