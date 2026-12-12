@@ -67,7 +67,7 @@ async function loadProfile(){
  }
  if(!data.activo||!["propietario","administrador","encargado","barbero","recepcionista"].includes(data.rol)) throw new Error("Tu cuenta no tiene permisos administrativos.");
  if(data.rol==="encargado") $("sideNav").querySelectorAll('[data-view="usuarios"],[data-view="configuracion"],[data-view="servicios"],[data-view="promociones"],[data-view="galeria"],[data-view="barberos"],[data-view="horarios"]').forEach(b=>b.classList.add("hidden"));
- if(["barbero","recepcionista"].includes(data.rol)){ $("sideNav").querySelectorAll("button[data-view]").forEach(b=>{if(b.dataset.view!=="ventas")b.classList.add("hidden");else b.classList.add("active")}); view="ventas"; }
+ if(["barbero","recepcionista"].includes(data.rol)){ $("sideNav").querySelectorAll("button[data-view]").forEach(b=>{const salesOnly=b.dataset.view==="ventas";b.classList.toggle("hidden",!salesOnly);b.classList.toggle("active",salesOnly)}); view="ventas"; }
  $("currentEmail").textContent=data.email+" · "+data.rol;
  $("authScreen").classList.add("hidden");$("appScreen").classList.remove("hidden");
  await render();
