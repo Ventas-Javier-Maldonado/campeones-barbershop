@@ -261,7 +261,7 @@ async function asistencia(){
  }
 }
 async function sillones(){
- const [{data:chairs,error},{data:assignments},{data:barbers},{data:history}]=await Promise.all([
+ const [{data:chairs,error},{data:assignments},{data:barbers},{data:history,error:historyError}]=await Promise.all([
   supabase.from("bd_sillones").select("*").order("orden"),
   supabase.from("bd_asignaciones_sillones").select("id,sillon_id,barbero_id,asignado_at,bd_barberos(nombre)").is("liberado_at",null),
   supabase.rpc("bd_barberos_publicos"),
