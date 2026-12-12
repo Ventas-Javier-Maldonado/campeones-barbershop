@@ -83,10 +83,12 @@ $("ownerForm").addEventListener("submit",async e=>{
  e.preventDefault();say("Activando cuenta propietaria…");
  const email=$("ownerEmail").value.trim().toLowerCase();
  if(email!=="ventas.rodrigomaldonado@gmail.com"){say("Correo no autorizado.",true);return}
- const {data,error}=await supabase.auth.signUp({email,password:$("ownerPassword").value,options:{data:{full_name:$("ownerName").value.trim()}}});
- if(error){say(error.message,true);return}
- if(!data.session){say("Supabase requiere confirmar el correo. Revisa la bandeja de entrada; después inicia sesión para activar el perfil propietario.");$("loginForm").classList.remove("hidden");$("ownerForm").classList.add("hidden");return}
- currentUser=data.user;
+ if(!currentUser){
+   const {data,error}=await supabase.auth.signUp({email,password:$("ownerPassword").value,options:{data:{full_name:$("ownerName").value.trim()}}});
+   if(error){say(error.message,true);return}
+   if(!data.session){say("Supabase requiere confirmar el correo. Revisa tu bandeja de entrada y después inicia sesión para activar el perfil propietario.");$("loginForm").classList.remove("hidden");$("ownerForm").classList.add("hidden");return}
+   currentUser=data.user;
+ }
  const {error:rpcError}=await supabase.rpc("bd_registrar_propietario");
  if(rpcError){say(rpcError.message,true);return}
  await loadProfile();
