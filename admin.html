@@ -86,7 +86,7 @@ $("ownerForm").addEventListener("submit",async e=>{
  const email=$("ownerEmail").value.trim().toLowerCase();
  if(email!=="ventas.rodrigomaldonado@gmail.com"){say("Correo no autorizado.",true);return}
  if(!currentUser){
-   const {data,error}=await supabase.auth.signUp({email,password:$("ownerPassword").value,options:{data:{full_name:$("ownerName").value.trim()}}});
+   const {data,error}=await supabase.auth.signUp({email,password:$("ownerPassword").value,options:{data:{full_name:$("ownerName").value.trim()},emailRedirectTo:"https://ventas-javier-maldonado.github.io/campeones-barbershop/admin.html"}});
    if(error){say(error.message,true);return}
    if(!data.session){say("Supabase requiere confirmar el correo. Revisa tu bandeja de entrada y después inicia sesión para activar el perfil propietario.");$("loginForm").classList.remove("hidden");$("ownerForm").classList.add("hidden");return}
    currentUser=data.user;
