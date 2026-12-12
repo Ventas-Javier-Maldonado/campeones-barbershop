@@ -552,6 +552,7 @@
     const barberChoices = document.getElementById("barberChoices");
     let selectedBarberId = null;
     let barbers = [];
+    let availabilityRequest = 0;
     const escapeText = value => String(value ?? "").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
     const navButton = document.querySelector(".menu-toggle");
     const nav = document.getElementById("mainNav");
@@ -621,11 +622,13 @@
       barberChoices.querySelectorAll("[data-barber]").forEach(btn=>btn.onclick=()=>{selectedBarberId=btn.dataset.barber||null;renderBarbers();loadAvailableSlots()});
     }
     async function loadAvailableSlots(){
+      const requestId=++availabilityRequest;
       const serviceId=serviceSelect.value,date=dateInput.value;
       timeSelect.disabled=true;
       if(!serviceId||!date){timeSelect.innerHTML='<option value="">Selecciona servicio y fecha</option>';return}
       timeSelect.innerHTML='<option value="">Consultando disponibilidad…</option>';
       const {data,error}=await db.rpc("bd_disponibilidad_barberos",{p_fecha:date,p_servicio_id:serviceId,p_barbero_id:selectedBarberId});
+      if(requestId!==availabilityRequest)return;
       if(error){timeSelect.innerHTML='<option value="">No se pudo consultar</option>';status.textContent=error.message;return}
       const slots=[...new Set((data||[]).map(x=>String(x.hora_inicio).slice(0,5)))].sort();
       if(!slots.length){timeSelect.innerHTML='<option value="">No hay horarios libres</option>';return}
