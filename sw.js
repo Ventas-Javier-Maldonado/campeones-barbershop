@@ -7,6 +7,8 @@ const APP_SHELL = [
   "./qr-asistencia.html",
   "./manifest.webmanifest",
   "./images/campeones-barbershop.png",
+  "./images/campeones-app-192.png",
+  "./images/campeones-app-512.png",
   "./images/campeones-app-192.svg",
   "./images/campeones-app-512.svg"
 ];
