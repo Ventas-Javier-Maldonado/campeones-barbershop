@@ -1,0 +1,83 @@
+# Campeones Barber Shop — Plan de pruebas
+
+**Estado actual:** pendiente de pruebas funcionales con usuarios y datos reales. La sintaxis del código y las reglas de base de datos ya fueron auditadas; todavía no se ha hecho una prueba integral desde navegador.
+
+## Preparación necesaria
+
+- [ ] Activar la cuenta propietaria autorizada.
+- [ ] Confirmar que el enlace de autenticación regresa a `admin.html`.
+- [ ] Invitar a los barberos y esperar que confirmen sus cuentas.
+- [ ] Registrar nombre y fotografía de cada barbero.
+- [ ] Configurar horario general del negocio.
+- [ ] Configurar los siete días de horario de cada barbero.
+- [ ] Registrar los sillones y asignarlos desde el encargado.
+- [ ] Registrar productos, costos, precios y existencias iniciales.
+- [ ] Configurar los números que recibirán avisos de WhatsApp.
+- [ ] Configurar las credenciales de WhatsApp Business Cloud API y aprobar la plantilla `campeones_new_booking`.
+- [ ] Publicar la rama de pruebas y verificar que cargue por HTTPS.
+
+## Dispositivos de prueba
+
+- **PC:** propietario o encargado; administración, calendario, inventario y reportes.
+- **Celular 1:** empleado/barbero; QR de asistencia y consulta del sillón asignado.
+- **Celular 2:** cliente; menú público y reservación.
+
+## Pruebas funcionales
+
+### 1. Acceso y empleados
+- [ ] El propietario inicia sesión.
+- [ ] El propietario invita a un empleado.
+- [ ] El empleado confirma su correo y puede iniciar sesión.
+- [ ] El código de empleado aparece correctamente.
+- [ ] Un empleado inactivo no aparece como barbero reservable.
+
+### 2. QR de asistencia
+- [ ] El QR impreso abre la pantalla de asistencia.
+- [ ] El empleado inicia sesión y registra entrada.
+- [ ] Se guardan empleado, código, fecha y hora local.
+- [ ] Un segundo escaneo registra salida.
+- [ ] Un escaneo repetido dentro del periodo de protección no duplica el movimiento.
+- [ ] Una entrada abierta de un día anterior exige corrección del encargado.
+- [ ] La corrección guarda hora real, motivo, usuario y fecha de corrección.
+
+### 3. Sillones
+- [ ] El encargado registra los sillones.
+- [ ] Asigna un sillón a un barbero.
+- [ ] El barbero ve su sillón al registrar entrada con el QR.
+- [ ] Reasignar un sillón cierra la asignación anterior.
+- [ ] El encargado libera el sillón al terminar el turno.
+- [ ] No se asigna un sillón inactivo ni un barbero sin cuenta confirmada.
+
+### 4. Reservaciones
+- [ ] El cliente selecciona un servicio y captura sus datos.
+- [ ] Aparecen fotografías y nombres de barberos activos.
+- [ ] Al elegir un barbero, solo aparecen sus horarios disponibles.
+- [ ] Los horarios respetan la intersección del horario del negocio y el del barbero.
+- [ ] «Cualquier barbero» asigna automáticamente uno que esté libre.
+- [ ] Una cita pendiente o confirmada bloquea el horario.
+- [ ] Dos solicitudes simultáneas no reservan el mismo horario del barbero.
+- [ ] Un horario ocupado o pasado es rechazado por el servidor.
+- [ ] Cancelar una cita libera el horario.
+- [ ] La cita aparece en el calendario con cliente, servicio, fecha, hora y barbero.
+
+### 5. Avisos de WhatsApp
+- [ ] El aviso llega a cada número configurado.
+- [ ] Incluye nombre, teléfono, correo, servicio, fecha, hora y barbero.
+- [ ] Incluye la fotografía del barbero.
+- [ ] Una cita cancelada no puede reenviar un aviso como si siguiera vigente.
+- [ ] Un aviso con error puede reintentarse si la reservación sigue activa.
+
+### 6. Inventario y ventas
+- [ ] El encargado registra un producto y su existencia inicial.
+- [ ] Se registran entradas, salidas, mermas y ajustes.
+- [ ] Una venta descuenta existencias automáticamente.
+- [ ] No se permite vender más unidades de las disponibles.
+- [ ] Dos ventas simultáneas no generan existencias negativas.
+- [ ] El historial identifica producto, movimiento, cantidad y empleado.
+- [ ] El personal de venta ve precio y existencia, pero no costo ni stock mínimo.
+
+### 7. Revisión final
+- [ ] El diseño original se conserva en PC y móvil.
+- [ ] Se prueban los flujos en PC y en ambos celulares.
+- [ ] Se revisan permisos de propietario, encargado, barbero y recepcionista.
+- [ ] Se verifica que los datos internos y las claves privadas no sean accesibles desde el menú público.
