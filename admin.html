@@ -49,7 +49,7 @@ const SUPABASE_URL="https://ifynwsgnhkbsvywrmcls.supabase.co";
 const SUPABASE_KEY="sb_publishable_IaK_sfPGtWQu3OMVMcUXQA_6nna6E91";
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
-let currentUser=null, currentProfile=null, view="resumen", cache={}, waChannel=null;
+let currentUser=null, currentProfile=null, view="resumen", cache={};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const say=(msg,error=false)=>{ $("authMessage").textContent=msg; $("authMessage").classList.toggle("error",error); };
 const dateToday=()=>new Date().toLocaleDateString("en-CA",{timeZone:"America/Mexico_City"});
@@ -71,12 +71,6 @@ async function loadProfile(){
  $("currentEmail").textContent=data.email+" · "+data.rol;
  $("authScreen").classList.add("hidden");$("appScreen").classList.remove("hidden");
  await render();
- if(!waChannel){
-  waChannel=supabase.channel("campeones-wa-queue").on("postgres_changes",{event:"INSERT",schema:"public",table:"bd_notificaciones_whatsapp"},async()=>{
-   const {error}=await supabase.functions.invoke("campeones-enviar-whatsapp");
-   if(error) console.warn("Aviso WhatsApp pendiente de configuración:",error.message);
-  }).subscribe();
- }
  return true;
 }
 async function start(){
@@ -171,9 +165,10 @@ async function citas(){
 }
 async function notificacionesWhatsapp(){
  const {data,error}=await supabase.from("bd_notificaciones_whatsapp").select("id,cita_id,numero,mensaje,estado,intentos,respuesta_proveedor,created_at,enviada_at").order("created_at",{ascending:false}).limit(100);
- const rows=(data||[]).map(x=>'<tr><td>'+new Date(x.created_at).toLocaleString("es-MX",{timeZone:"America/Mexico_City"})+'</td><td>'+esc(x.numero)+'</td><td>'+esc(x.mensaje).replace(/\n/g,"<br>")+'</td><td><span class="pill">'+esc(x.estado)+'</span></td><td>'+esc(x.respuesta_proveedor||"")+'</td></tr>');
- $("main").innerHTML=header("Avisos WhatsApp","Los avisos se generan al recibir una nueva reservación.")+(error?'<div class="notice error">'+esc(error.message)+'</div>':'')+'<div class="actions"><button id="processWa" class="btn">Enviar avisos pendientes</button></div>'+table(["Fecha","Destino","Mensaje","Estado","Respuesta"],rows);
+ const rows=(data||[]).map(x=>'<tr><td>'+new Date(x.created_at).toLocaleString("es-MX",{timeZone:"America/Mexico_City"})+'</td><td>'+esc(x.numero)+'</td><td>'+esc(x.mensaje).replace(/\n/g,"<br>")+'</td><td><span class="pill">'+esc(x.estado)+'</span></td><td>'+esc(x.respuesta_proveedor||"")+'</td><td>'+(x.estado==="error"?'<button class="btn secondary" data-retry-wa="'+x.id+'">Reintentar</button>':"")+'</td></tr>');
+ $("main").innerHTML=header("Avisos WhatsApp","Cada reservación genera avisos para los números configurados.")+(error?'<div class="notice error">'+esc(error.message)+'</div>':'')+'<div class="actions"><button id="processWa" class="btn">Enviar avisos pendientes</button></div>'+table(["Fecha","Destino","Mensaje","Estado","Respuesta","Acción"],rows);
  $("processWa").onclick=async()=>{const {data,error}=await supabase.functions.invoke("campeones-enviar-whatsapp");if(error){alert(error.message);return}alert("Enviados: "+(data?.sent||0)+" · Errores: "+(data?.failed||0));render()};
+ $("main").querySelectorAll("[data-retry-wa]").forEach(b=>b.onclick=async()=>{const {error}=await supabase.rpc("bd_reintentar_notificacion_whatsapp",{p_id:b.dataset.retryWa});if(error){alert(error.message);return}const {data,error:sendError}=await supabase.functions.invoke("campeones-enviar-whatsapp");if(sendError)alert(sendError.message);else alert("Enviados: "+(data?.sent||0)+" · Errores: "+(data?.failed||0));render()});
 }
 
 async function servicios(){
