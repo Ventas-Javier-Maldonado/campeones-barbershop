@@ -616,7 +616,7 @@
     const localToday=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Mexico_City",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
     dateInput.min=localToday;
     function renderBarbers(){
-      const cards=['<button type="button" class="barber-choice '+(!selectedBarberId?'selected':'')+'" data-barber=""><span class="barber-placeholder">★</span><strong>Cualquier barbero</strong><small>El primero disponible</small></button>'];
+      const cards=['<button type="button" class="barber-choice '+(!selectedBarberId?'selected':'')+'" data-barber=""><span class="barber-placeholder">C</span><strong>Cualquier barbero</strong><small>El primero disponible</small></button>'];
       barbers.forEach(b=>cards.push('<button type="button" class="barber-choice '+(selectedBarberId===b.id?'selected':'')+'" data-barber="'+b.id+'">'+(b.foto_url?'<img src="'+escapeText(b.foto_url)+'" alt="'+escapeText(b.nombre)+'">':'<span class="barber-placeholder">'+escapeText(b.nombre.split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase())+'</span>')+'<strong>'+escapeText(b.nombre)+'</strong><small>Barbero</small></button>'));
       barberChoices.innerHTML=cards.join("");
       barberChoices.querySelectorAll("[data-barber]").forEach(btn=>btn.onclick=()=>{selectedBarberId=btn.dataset.barber||null;renderBarbers();loadAvailableSlots()});
