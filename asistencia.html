@@ -8,6 +8,7 @@
 <style>
 :root{color-scheme:dark;--night:#080d1c;--panel:#101a36;--gold:#ffd400;--gold2:#fff05a;--cream:#f8f4e9;--muted:#b8bfd1;--line:rgba(255,240,90,.22)}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 85% 0,rgba(7,89,232,.24),transparent 38%),var(--night);color:var(--cream);font:15px Inter,system-ui,sans-serif}.card{width:min(440px,100%);padding:26px;border:1px solid var(--line);background:linear-gradient(145deg,#172447,#0b1020);box-shadow:0 24px 70px #0008}.brand{display:flex;align-items:center;gap:14px;margin-bottom:24px}.brand img{width:60px;height:60px;object-fit:cover;border:1px solid var(--gold);border-radius:50%}.brand strong{display:block;font:700 21px Georgia,serif}.brand small{display:block;margin-top:5px;color:var(--gold2);font-size:9px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.muted{color:var(--muted);font-size:12px;line-height:1.6}.field{display:grid;gap:7px;margin:14px 0}.field label{font-size:10px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}.field input{width:100%;min-height:48px;padding:10px 12px;border:1px solid rgba(255,255,255,.16);background:#080e20;color:white}.btn{width:100%;min-height:50px;margin-top:12px;border:1px solid var(--gold);background:linear-gradient(110deg,#fff56a,#ffd400);color:#17120a;font-weight:950;font-size:11px;letter-spacing:.1em;text-transform:uppercase}.btn.secondary{background:transparent;color:var(--gold2);border-color:var(--line)}.notice{margin:14px 0;padding:12px;border:1px solid var(--line);background:rgba(7,89,232,.13);font-size:12px;line-height:1.6}.hidden{display:none!important}.code{color:var(--gold2);font:700 30px Georgia,serif}.status{min-height:24px;margin-top:14px;color:var(--gold2);font-size:12px;text-align:center}.actions{display:flex;gap:10px}.actions button{flex:1}
+.password-control{position:relative;display:block;width:100%}.password-control input{padding-right:48px!important}.password-toggle{position:absolute;top:50%;right:8px;transform:translateY(-50%);display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;background:transparent;color:var(--gold2);cursor:pointer}.password-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.password-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.back-link{display:inline-flex;justify-content:center;align-items:center;min-height:42px;margin-top:16px;color:var(--gold2);font-size:11px;font-weight:850;letter-spacing:.08em;text-decoration:none;border:1px solid var(--line);padding:0 14px}.back-link:hover{border-color:var(--gold)}
 </style>
 </head>
 <body>
@@ -31,11 +32,35 @@
   <button id="logoutBtn" class="btn secondary">Cerrar sesión</button>
  </section>
  <p id="status" class="status" role="status" aria-live="polite"></p>
+ <a id="backLink" class="back-link" href="index.html">← Regresar</a>
 </main>
 <script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const supabase=createClient("https://ifynwsgnhkbsvywrmcls.supabase.co","sb_publishable_IaK_sfPGtWQu3OMVMcUXQA_6nna6E91");
 const $=id=>document.getElementById(id);
+function enablePasswordEyes(){
+ const eye='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
+ const eyeOff='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"></path><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"></path><path d="M9.9 5.2A11 11 0 0 1 12 5c6.5 0 10 7 10 7a16 16 0 0 1-3.1 3.8"></path><path d="M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7a10.7 10.7 0 0 0 4-.8"></path></svg>';
+ document.querySelectorAll('input[type="password"]').forEach(input=>{
+  const wrapper=document.createElement("span");
+  wrapper.className="password-control";
+  input.parentNode.insertBefore(wrapper,input);
+  wrapper.appendChild(input);
+  const button=document.createElement("button");
+  button.type="button";button.className="password-toggle";
+  button.setAttribute("aria-label","Mostrar contraseña");button.setAttribute("aria-pressed","false");
+  button.innerHTML=eye;
+  button.addEventListener("click",()=>{
+   const show=input.type==="password";
+   input.type=show?"text":"password";
+   button.setAttribute("aria-label",show?"Ocultar contraseña":"Mostrar contraseña");
+   button.setAttribute("aria-pressed",String(show));
+   button.innerHTML=show?eyeOff:eye;
+  });
+  wrapper.appendChild(button);
+ });
+}
+enablePasswordEyes();
 let user=null,profile=null;
 function say(t){$("status").textContent=t||""}
 async function showProfile(){
@@ -67,6 +92,12 @@ async function showProfile(){
 }
 $("loginForm").onsubmit=async e=>{e.preventDefault();say("Validando acceso…");const {data,error}=await supabase.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error){say(error.message);return}user=data.user;try{await showProfile()}catch(err){say(err.message);await supabase.auth.signOut();user=null}};
 $("markBtn").onclick=async()=>{if(!profile)return;say("Registrando…");$("markBtn").disabled=true;const {data,error}=await supabase.rpc("bd_marcar_asistencia");$("markBtn").disabled=false;if(error){say(error.message);return}const when=data.tipo==="entrada"?data.entrada:data.salida;$("attendanceState").textContent=(data.tipo==="entrada"?"Entrada registrada: ":"Salida registrada: ")+new Date(when).toLocaleString("es-MX",{timeZone:"America/Mexico_City"})+" · "+data.codigo_empleado;$("markBtn").textContent=data.tipo==="entrada"?"Registrar salida":"Registrar entrada";say(data.tipo==="entrada"?"Entrada registrada correctamente.":"Salida registrada correctamente.")};
+$("backLink").addEventListener("click",event=>{
+ try{
+  const previous=new URL(document.referrer);
+  if(previous.origin===window.location.origin){event.preventDefault();window.history.back();}
+ }catch{}
+});
 $("logoutBtn").textContent="Finalizar";$("logoutBtn").onclick=async()=>{await supabase.auth.signOut();location.reload()};
 const {data:{session}}=await supabase.auth.getSession();if(session){user=session.user;try{await showProfile()}catch(e){say(e.message);await supabase.auth.signOut()}}
 </script>
