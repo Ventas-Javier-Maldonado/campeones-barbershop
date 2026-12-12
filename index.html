@@ -572,7 +572,7 @@
         db.from("bd_galeria").select("titulo,tipo,imagen_url").eq("activo",true).order("orden"),
         db.from("bd_configuracion").select("telefono,movil,direccion,facebook_url").eq("id",true).maybeSingle(),
         db.from("bd_horarios").select("dia_semana,hora_inicio,hora_fin,cerrado"),
-        db.from("bd_barberos_publicos").select("id,nombre,foto_url").order("orden")
+        db.rpc("bd_barberos_publicos")
       ]);
       if(!services.error && services.data?.length) {
         serviceSelect.innerHTML='<option value="" disabled selected>Selecciona un servicio</option>'+services.data.map(s=>'<option value="'+s.id+'">'+escapeText(s.nombre)+'</option>').join("");
