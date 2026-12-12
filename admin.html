@@ -319,14 +319,4 @@ supabase.auth.onAuthStateChange((_event,session)=>{if(session&&!currentUser){cur
 start();
 </script>
 </body>
-</html>+Number(x.total).toFixed(2)+'</td></tr>');
- $("main").insertAdjacentHTML("beforeend",'<div class="panel" style="margin-top:16px"><h2>Ventas recientes</h2>'+table(["Folio","Fecha","Empleado","Pago","Total"],historyRows)+'</div>');
- const draw=()=>{const wrap=$("saleCart");if(!cart.length){wrap.className="empty";wrap.textContent="Agrega productos para iniciar la venta.";$("saleTotal").textContent="$0.00";return}wrap.className="tablewrap";wrap.innerHTML='<table><thead><tr><th>Producto</th><th>Cantidad</th><th>Importe</th><th></th></tr></thead><tbody>'+cart.map((x,i)=>'<tr><td>'+esc(x.nombre)+'</td><td>'+x.cantidad+'</td><td>$'+(x.cantidad*x.precio).toFixed(2)+'</td><td><button class="btn danger" data-remove="'+i+'">Quitar</button></td></tr>').join("")+'</tbody></table>';$("saleTotal").textContent="$"+cart.reduce((s,x)=>s+x.cantidad*x.precio,0).toFixed(2);wrap.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{cart.splice(Number(b.dataset.remove),1);draw()})};
- $("addToCart").onsubmit=e=>{e.preventDefault();const p=products.find(x=>x.id===$("saleProduct").value);const qty=Number($("saleQty").value);if(!p||qty<=0)return;const existing=cart.find(x=>x.id===p.id);const next=(existing?.cantidad||0)+qty;if(next>Number(p.existencia)){alert("La cantidad supera la existencia disponible.");return}if(existing)existing.cantidad=next;else cart.push({id:p.id,nombre:p.nombre,precio:Number(p.precio_venta),cantidad:qty});draw()};
- $("finishSale").onclick=async()=>{if(!cart.length){alert("Agrega productos a la venta.");return}if(!confirm("¿Confirmas el cobro de $"+cart.reduce((s,x)=>s+x.cantidad*x.precio,0).toFixed(2)+"?"))return;const {data,error}=await supabase.rpc("bd_registrar_venta",{p_detalles:cart.map(x=>({producto_id:x.id,cantidad:x.cantidad})),p_metodo_pago:$("salePayment").value});if(error){alert(error.message);return}alert("Venta registrada correctamente.");render()};
-}
-supabase.auth.onAuthStateChange((_event,session)=>{if(session&&!currentUser){currentUser=session.user;loadProfile().catch(e=>say(e.message,true))}});
-start();
-</script>
-</body>
 </html>
