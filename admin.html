@@ -152,8 +152,8 @@ async function misCitas(){
   supabase.rpc("bd_mi_sillon")
  ]);
  const chairText=chairError?"No se pudo consultar tu sillón.":chair?.length?"Sillón asignado: "+chair[0].codigo+" · "+chair[0].nombre:"No tienes sillón asignado. Consulta al encargado.";
- const rows=(data||[]).map(x=>'<tr><td>'+new Date(x.fecha+"T12:00:00").toLocaleDateString("es-MX",{timeZone:"America/Mexico_City"})+'</td><td>'+esc(x.hora_inicio?.slice(0,5))+'–'+esc(x.hora_fin?.slice(0,5))+'</td><td>'+esc(x.cliente_nombre)+'</td><td>'+esc(x.cliente_telefono)+'</td><td>'+esc(x.servicio_nombre)+'</td><td>'+esc(x.estado)+'</td></tr>');
- $("main").innerHTML=header("Mis citas","Tus reservaciones recientes y próximas.")+'<div class="notice">'+esc(chairText)+'</div>'+(error?'<div class="notice error">'+esc(error.message)+'</div>':"")+table(["Fecha","Horario","Cliente","Teléfono","Servicio","Estado"],rows);
+ const rows=(data||[]).map(x=>'<tr><td>'+new Date(x.fecha+"T12:00:00").toLocaleDateString("es-MX",{timeZone:"America/Mexico_City"})+'</td><td>'+esc(x.hora_inicio?.slice(0,5))+'–'+esc(x.hora_fin?.slice(0,5))+'</td><td>'+esc(x.cliente_nombre)+'</td><td>'+esc(x.servicio_nombre)+'</td><td>'+esc(x.estado)+'</td></tr>');
+ $("main").innerHTML=header("Mis citas","Tus reservaciones recientes y próximas.")+'<div class="notice">'+esc(chairText)+'</div>'+(error?'<div class="notice error">'+esc(error.message)+'</div>':"")+table(["Fecha","Horario","Cliente","Servicio","Estado"],rows);
  if(!error&&!rows.length)$("main").insertAdjacentHTML("beforeend",'<div class="empty">No tienes reservaciones en este periodo.</div>');
 }
 async function citas(){
