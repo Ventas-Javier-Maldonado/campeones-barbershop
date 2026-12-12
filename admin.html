@@ -37,7 +37,7 @@
 </header>
 <div class="wrap layout">
 <nav class="side" id="sideNav">
-  <button data-view="resumen" class="active">Resumen</button><button data-view="citas">Calendario</button><button data-view="notificaciones">Avisos WhatsApp</button><button data-view="asistencia">Asistencia</button><button data-view="sillones">Sillones</button><button data-view="inventario">Inventario</button><button data-view="ventas">Ventas</button><button data-view="servicios">Servicios y precios</button><button data-view="horarios-barberos">Horarios barberos</button><button data-view="barberos">Barberos</button><button data-view="horarios">Horarios</button><button data-view="promociones">Promociones</button><button data-view="galeria">Galería</button><button data-view="usuarios">Usuarios</button><button data-view="configuracion">Datos del negocio</button><a id="printQrLink" class="side-link" href="qr-asistencia.html" target="_blank" rel="noopener">Imprimir QR de asistencia</a>
+  <button data-view="resumen" class="active">Resumen</button><button data-view="citas">Calendario</button><button data-view="mis-citas" class="hidden">Mis citas</button><button data-view="notificaciones">Avisos WhatsApp</button><button data-view="asistencia">Asistencia</button><button data-view="sillones">Sillones</button><button data-view="inventario">Inventario</button><button data-view="ventas">Ventas</button><button data-view="servicios">Servicios y precios</button><button data-view="horarios-barberos">Horarios barberos</button><button data-view="barberos">Barberos</button><button data-view="horarios">Horarios</button><button data-view="promociones">Promociones</button><button data-view="galeria">Galería</button><button data-view="usuarios">Usuarios</button><button data-view="configuracion">Datos del negocio</button><a id="printQrLink" class="side-link" href="qr-asistencia.html" target="_blank" rel="noopener">Imprimir QR de asistencia</a>
 </nav>
 <main id="main" class="main"></main>
 </div>
@@ -67,7 +67,15 @@ async function loadProfile(){
  }
  if(!data.activo||!["propietario","administrador","encargado","barbero","recepcionista"].includes(data.rol)) throw new Error("Tu cuenta no tiene permisos administrativos.");
  if(data.rol==="encargado") $("sideNav").querySelectorAll('[data-view="usuarios"],[data-view="configuracion"],[data-view="servicios"],[data-view="promociones"],[data-view="galeria"],[data-view="barberos"],[data-view="horarios"]').forEach(b=>b.classList.add("hidden"));
- if(["barbero","recepcionista"].includes(data.rol)){ $("sideNav").querySelectorAll("button[data-view]").forEach(b=>{const salesOnly=b.dataset.view==="ventas";b.classList.toggle("hidden",!salesOnly);b.classList.toggle("active",salesOnly)}); $("printQrLink").classList.add("hidden"); view="ventas"; }
+ if(data.rol==="barbero"){
+  $("sideNav").querySelectorAll("button[data-view]").forEach(b=>{const allowed=["mis-citas","ventas"].includes(b.dataset.view);b.classList.toggle("hidden",!allowed);b.classList.toggle("active",b.dataset.view==="mis-citas")});
+  $("printQrLink").classList.add("hidden");view="mis-citas";
+ }else if(data.rol==="recepcionista"){
+  $("sideNav").querySelectorAll("button[data-view]").forEach(b=>{const allowed=["citas","ventas"].includes(b.dataset.view);b.classList.toggle("hidden",!allowed);b.classList.toggle("active",b.dataset.view==="citas")});
+  $("printQrLink").classList.add("hidden");view="citas";
+ }else{
+  $("sideNav").querySelector('[data-view="mis-citas"]').classList.add("hidden");
+ }
  $("currentEmail").textContent=data.email+" · "+data.rol;
  $("authScreen").classList.add("hidden");$("appScreen").classList.remove("hidden");
  await render();
@@ -110,6 +118,7 @@ async function render(){
  $("main").innerHTML='<div class="notice">Cargando información…</div>';
  if(view==="resumen") await resumen();
  if(view==="citas") await citas();
+ if(view==="mis-citas") await misCitas();
  if(view==="notificaciones") await notificacionesWhatsapp();
  if(view==="asistencia") await asistencia();
  if(view==="sillones") await sillones();
@@ -136,6 +145,12 @@ async function resumen(){
  '<div class="grid"><div class="stat"><small>Citas de hoy</small><strong>'+(a.count??0)+'</strong></div><div class="stat"><small>Pendientes</small><strong>'+(b.count??0)+'</strong></div><div class="stat"><small>Servicios activos</small><strong>'+(c.count??0)+'</strong></div><div class="stat"><small>Barberos activos</small><strong>'+(d.count??0)+'</strong></div></div>'+
  '<div class="panel" style="margin-top:16px"><h2>Control de la barbería</h2><p>Administra reservaciones, servicios, personal, horarios, promociones, fotografías y datos de contacto desde este espacio privado.</p><div class="actions"><button class="btn" data-go="citas">Ver reservaciones</button><button class="btn secondary" data-go="horarios">Configurar horarios</button></div></div>';
  $("main").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{view=b.dataset.go;render()});
+}
+async function misCitas(){
+ const {data,error}=await supabase.rpc("bd_mis_citas");
+ const rows=(data||[]).map(x=>'<tr><td>'+new Date(x.fecha+"T12:00:00").toLocaleDateString("es-MX",{timeZone:"America/Mexico_City"})+'</td><td>'+esc(x.hora_inicio?.slice(0,5))+'–'+esc(x.hora_fin?.slice(0,5))+'</td><td>'+esc(x.cliente_nombre)+'</td><td>'+esc(x.cliente_telefono)+'</td><td>'+esc(x.servicio_nombre)+'</td><td>'+esc(x.estado)+'</td></tr>');
+ $("main").innerHTML=header("Mis citas","Tus reservaciones recientes y próximas.")+(error?'<div class="notice error">'+esc(error.message)+'</div>':"")+table(["Fecha","Horario","Cliente","Teléfono","Servicio","Estado"],rows);
+ if(!error&&!rows.length)$("main").insertAdjacentHTML("beforeend",'<div class="empty">No tienes reservaciones en este periodo.</div>');
 }
 async function citas(){
  const {data:barbers}=await supabase.rpc("bd_barberos_publicos");
