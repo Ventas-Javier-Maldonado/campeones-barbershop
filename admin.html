@@ -293,19 +293,6 @@ start();
  $("addToCart").onsubmit=e=>{e.preventDefault();const p=products.find(x=>x.id===$("saleProduct").value);const qty=Number($("saleQty").value);if(!p||qty<=0)return;const existing=cart.find(x=>x.id===p.id);const next=(existing?.cantidad||0)+qty;if(next>Number(p.existencia)){alert("La cantidad supera la existencia disponible.");return}if(existing)existing.cantidad=next;else cart.push({id:p.id,nombre:p.nombre,precio:Number(p.precio_venta),cantidad:qty});draw()};
  $("finishSale").onclick=async()=>{if(!cart.length){alert("Agrega productos a la venta.");return}if(!confirm("¿Confirmas el cobro de $"+cart.reduce((s,x)=>s+x.cantidad*x.precio,0).toFixed(2)+"?"))return;const {data,error}=await supabase.rpc("bd_registrar_venta",{p_detalles:cart.map(x=>({producto_id:x.id,cantidad:x.cantidad})),p_metodo_pago:$("salePayment").value});if(error){alert(error.message);return}alert("Venta registrada correctamente.");render()};
 }
-async function horariosBarberos(){
- const [{data:barbers,error},{data:allHours}]=await Promise.all([
-  supabase.from("bd_barberos").select("id,nombre").eq("activo",true).order("orden"),
-  supabase.from("bd_barbero_horarios").select("*")
- ]);
- if(error){$("main").innerHTML=header("Horarios por barbero","Define los turnos individuales.")+'<div class="notice error">'+esc(error.message)+'</div>';return}
- const days=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
- $("main").innerHTML=header("Horarios por barbero","Si no defines un horario individual, se utiliza el horario general de la barbería.")+'<div class="panel"><div class="field"><label>Barbero</label><select id="bhBarber">'+(barbers||[]).map(b=>'<option value="'+b.id+'">'+esc(b.nombre)+'</option>').join("")+'</select></div><div id="bhRows" style="margin-top:14px"></div><div class="actions"><button id="saveBarberHours" class="btn">Guardar horarios</button></div></div>';
- const draw=()=>{const id=$("bhBarber").value;const rows=days.map((n,i)=>{const x=(allHours||[]).find(h=>h.barbero_id===id&&h.dia_semana===i)||{};return '<div class="formgrid" style="padding:9px 0;border-bottom:1px solid var(--line)"><div class="field"><label>'+n+'</label><input type="checkbox" data-bh-closed="'+i+'" '+(x.cerrado?"checked":"")+'></div><div class="field"><label>Abre</label><input type="time" data-bh-open="'+i+'" value="'+(x.hora_inicio||"")+'"></div><div class="field"><label>Cierra</label><input type="time" data-bh-close="'+i+'" value="'+(x.hora_fin||"")+'"></div></div>'}).join("");$("bhRows").innerHTML=rows};
- $("bhBarber").onchange=draw;draw();
- $("saveBarberHours").onclick=async()=>{const id=$("bhBarber").value;if(!id){alert("Registra primero un barbero.");return}for(let i=0;i<7;i++){const closed=$("bhRows").querySelector('[data-bh-closed="'+i+'"]').checked;const open=$("bhRows").querySelector('[data-bh-open="'+i+'"]').value;const close=$("bhRows").querySelector('[data-bh-close="'+i+'"]').value;if(!closed&&(!open||!close||close<=open)){alert("Revisa el horario de "+days[i]);return}const {error}=await supabase.from("bd_barbero_horarios").upsert({barbero_id:id,dia_semana:i,cerrado:closed,hora_inicio:closed?null:open,hora_fin:closed?null:close},{onConflict:"barbero_id,dia_semana"});if(error){alert(error.message);return}}alert("Horarios del barbero guardados.");};
-}
-
 supabase.auth.onAuthStateChange((_event,session)=>{if(session&&!currentUser){currentUser=session.user;loadProfile().catch(e=>say(e.message,true))}});
 start();
 </script>
