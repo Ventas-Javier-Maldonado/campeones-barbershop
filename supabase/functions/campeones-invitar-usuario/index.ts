@@ -51,10 +51,12 @@ Deno.serve(async (req: Request) => {
     const body = await req.json();
     const email = String(body.email ?? "").trim().toLowerCase();
     const nombre = String(body.nombre ?? "").trim();
+    const telefono = String(body.telefono ?? "").trim();
     const rol = String(body.rol ?? "").trim();
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return reply({ error: "Correo no válido." }, 400);
     if (nombre.length < 2 || nombre.length > 100) return reply({ error: "Escribe un nombre válido." }, 400);
+    if (telefono.length > 30 || (telefono && !/^[+0-9() .-]{7,30}$/.test(telefono))) return reply({ error: "Escribe un teléfono válido." }, 400);
     const allowedRoles = owner.rol === "propietario" ? ["administrador", "encargado", "barbero", "recepcionista"] : ["encargado", "barbero", "recepcionista"];
     if (!allowedRoles.includes(rol)) return reply({ error: "Solo el propietario puede invitar a otro administrador." }, 403);
 
@@ -68,6 +70,7 @@ Deno.serve(async (req: Request) => {
       id: invitation.user.id,
       email,
       nombre,
+      telefono: telefono || null,
       rol,
       activo: true,
     });
