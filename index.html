@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101a36">
   <meta name="description" content="Descubre los servicios de Campeones Barber Shop en Versalles, Puerto Vallarta.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Campeones">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./images/campeones-barbershop.png">
   <title>Campeones Barber Shop | Puerto Vallarta</title>
   <style>
     :root {
@@ -319,6 +324,15 @@
     /* Cambia solo images/inicio-fondo.jpg para sustituir la foto de fondo del inicio. */
     .showcase-stage { background-image:radial-gradient(ellipse at 78% 31%,rgba(12,66,157,.34),transparent 44%),linear-gradient(108deg,rgba(4,7,14,.76) 0%,rgba(6,14,30,.55) 52%,rgba(4,9,21,.62) 100%),url("images/inicio-fondo.jpg"); background-position:center,center,center; background-size:auto,auto,cover; background-attachment:scroll,scroll,fixed; background-repeat:no-repeat; }
     ::selection { color:#15110a; background:#e7c978; }
+    .install-guide[hidden] { display: none !important; }
+    .install-guide { position: fixed; z-index: 1000; top: 96px; right: max(16px,calc((100vw - 1160px)/2)); width: min(370px,calc(100vw - 32px)); padding: 20px 22px; border: 1px solid rgba(255,240,90,.45); background: linear-gradient(145deg,#172447,#080d1c); box-shadow: 0 22px 60px rgba(0,0,0,.55); }
+    .install-guide h2 { margin: 0 36px 10px 0; color: var(--gold-light); font: 700 24px var(--serif); }
+    .install-guide p { margin: 8px 0; color: #d8deed; font-size: 12px; line-height: 1.7; }
+    .install-guide ol { margin: 10px 0 0; padding-left: 20px; color: #d8deed; font-size: 12px; line-height: 1.8; }
+    .install-guide li { padding-left: 3px; margin: 4px 0; }
+    .install-guide strong { color: var(--gold-light); }
+    .install-guide-close { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border: 1px solid var(--line); background: transparent; color: var(--cream); font-size: 19px; cursor: pointer; }
+    @media(max-width:700px) { .install-guide { top: 82px; right: 12px; } }
   </style>
 </head>
 <body>
@@ -331,12 +345,18 @@
         <a href="#videos">Promociones</a>
         <a href="#barberia">La barbería</a>
         <a href="#ubicacion">Ubicación</a>
+        <a id="installAppLink" href="#instalar">Instalar app</a>
         <a id="adminMenuLink" href="admin.html">Administración</a>
       </nav>
       <a class="nav-cta" href="#reservar">Agenda tu visita <span aria-hidden="true">↗</span></a>
       <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav">Menú</button>
     </div>
   </header>
+  <section class="install-guide" id="installGuide" hidden role="dialog" aria-modal="false" aria-labelledby="installGuideTitle">
+    <button class="install-guide-close" id="installGuideClose" type="button" aria-label="Cerrar">×</button>
+    <h2 id="installGuideTitle">Instala Campeones</h2>
+    <div id="installGuideContent"></div>
+  </section>
 
   <main>
     <div class="showcase-stage" id="inicio">
@@ -680,6 +700,82 @@
       timeSelect.disabled=true;
       timeSelect.innerHTML='<option value="">Selecciona servicio y fecha</option>';
     });
+
+    const installLink = document.getElementById("installAppLink");
+    const installGuide = document.getElementById("installGuide");
+    const installGuideContent = document.getElementById("installGuideContent");
+    const installGuideClose = document.getElementById("installGuideClose");
+    const installUserAgent = navigator.userAgent || "";
+    const installIsIOS = /iPhone|iPad|iPod/i.test(installUserAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const installIsAndroid = /Android/i.test(installUserAgent);
+    const installIsStandalone = window.matchMedia("(display-mode: standalone)").matches ||
+      navigator.standalone === true;
+    let deferredInstallPrompt = null;
+
+    if (installIsStandalone && installLink) {
+      installLink.hidden = true;
+    }
+
+    window.addEventListener("beforeinstallprompt", event => {
+      if (installIsAndroid) {
+        event.preventDefault();
+        return;
+      }
+      event.preventDefault();
+      deferredInstallPrompt = event;
+    });
+
+    function openInstallGuide(content) {
+      installGuideContent.innerHTML = content;
+      installGuide.hidden = false;
+    }
+
+    installLink?.addEventListener("click", async event => {
+      event.preventDefault();
+
+      if (installIsStandalone) {
+        openInstallGuide("<p><strong>Campeones ya está instalada</strong> en este dispositivo.</p>");
+        return;
+      }
+
+      if (installIsAndroid) {
+        openInstallGuide("<p>La versión dedicada para Android se entregará como APK. En este momento puedes seguir usando Campeones desde el navegador.</p>");
+        return;
+      }
+
+      if (installIsIOS) {
+        openInstallGuide("<p>En iPhone o iPad:</p><ol><li>Abre Campeones en <strong>Safari</strong>.</li><li>Toca el botón <strong>Compartir</strong>.</li><li>Selecciona <strong>Agregar a pantalla de inicio</strong>.</li><li>Confirma con <strong>Agregar</strong>.</li></ol>");
+        return;
+      }
+
+      if (deferredInstallPrompt) {
+        const promptEvent = deferredInstallPrompt;
+        deferredInstallPrompt = null;
+        await promptEvent.prompt();
+        const choice = await promptEvent.userChoice;
+        if (choice?.outcome === "accepted") {
+          openInstallGuide("<p><strong>Instalación aceptada.</strong> Campeones aparecerá como aplicación en tu equipo.</p>");
+        } else {
+          openInstallGuide("<p>No se instaló todavía. Puedes volver a intentarlo desde este botón o desde el icono de instalación del navegador.</p>");
+        }
+        return;
+      }
+
+      openInstallGuide("<p>En una PC con <strong>Google Chrome</strong> o <strong>Microsoft Edge</strong>, busca el icono <strong>Instalar</strong> en la barra de direcciones. También puedes abrir el menú del navegador y elegir la opción para instalar Campeones como aplicación.</p>");
+    });
+
+    installGuideClose?.addEventListener("click", () => {
+      installGuide.hidden = true;
+    });
+
+    if ("serviceWorker" in navigator && location.protocol === "https:") {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js", { scope: "./" })
+          .catch(error => console.warn("No se pudo registrar el servicio web de Campeones:", error));
+      });
+    }
+
     loadPublicContent();
   </script>
 
