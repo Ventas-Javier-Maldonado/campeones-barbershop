@@ -427,7 +427,7 @@
         <div class="booking-copy">
           <div class="eyebrow">Tu próxima visita empieza aquí</div>
           <h2>Tu tiempo.<br><span>Tu estilo.</span></h2>
-          <p>Indica el servicio, la fecha y la hora que prefieres. Por ahora este formato es una muestra visual; confirma tu cita llamando a la barbería.</p>
+          <p>Indica el servicio, la fecha y la hora que prefieres. Tu solicitud llegará a la barbería y el equipo confirmará la disponibilidad.</p>
         </div>
         <div class="booking-card">
           <h3>Agenda tu corte</h3>
@@ -442,7 +442,7 @@
             <div class="booking-field" style="grid-column:1/-1"><label for="bookingService">Tipo de corte o servicio</label><select id="bookingService" name="service" required></select></div>
             <button class="booking-submit" type="submit">Solicitar reservación <span aria-hidden="true">✦</span></button>
           </form>
-          <p class="booking-note">La solicitud todavía no se guarda ni se envía. Llámanos para confirmar.</p>
+          <p class="booking-note">Tu solicitud quedará pendiente hasta que el equipo confirme la cita.</p>
           <p class="booking-status" id="bookingStatus" role="status" aria-live="polite"></p>
         </div>
       </div>
@@ -567,7 +567,7 @@
         gallery.data.forEach(x=>groups[x.tipo]?.push(x));
         document.querySelectorAll(".gallery-grid").forEach((grid,i)=>{
           const list=i===0?groups.servicios:groups.barberia;
-          if(list.length) grid.innerHTML=list.map(x=>'<figure class="gallery-item"><img src="'+x.imagen_url+'" alt="'+x.titulo.replace(/["<>]/g,"")+'" loading="lazy"><figcaption class="gallery-caption">'+x.titulo+'</figcaption></figure>').join("");
+          if(list.length) grid.innerHTML=list.map(x=>'<figure class="gallery-item"><img src="'+x.imagen_url+'" alt="'+escapeText(x.titulo)+'" loading="lazy"><figcaption class="gallery-caption">'+escapeText(x.titulo)+'</figcaption></figure>').join("");
         });
       }
       if(!promos.error && promos.data?.length) {
