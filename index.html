@@ -331,7 +331,7 @@
         <a href="#videos">Promociones</a>
         <a href="#barberia">La barbería</a>
         <a href="#ubicacion">Ubicación</a>
-        <a href="admin.html">Administración</a>
+        <a id="adminMenuLink" href="admin.html">Administración</a>
       </nav>
       <a class="nav-cta" href="#reservar">Agenda tu visita <span aria-hidden="true">↗</span></a>
       <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav">Menú</button>
@@ -561,7 +561,17 @@
       navButton.setAttribute("aria-expanded", String(opened));
       navButton.textContent = opened ? "Cerrar" : "Menú";
     });
-    nav?.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+    nav?.querySelectorAll("a").forEach(a => a.addEventListener("click", event => {
+      if(a.id==="adminMenuLink"){
+        const query=new URLSearchParams(window.location.search);
+        const hash=new URLSearchParams(window.location.hash.replace(/^#/,""));
+        const hasAuthCallback=query.has("code")||query.has("error")||query.get("type")==="invite"||hash.has("access_token")||hash.get("type")==="invite"||hash.has("error");
+        if(hasAuthCallback){
+          event.preventDefault();
+          window.location.assign(a.href+window.location.search+window.location.hash);
+          return;
+        }
+      }
       nav.classList.remove("open");
       navButton?.setAttribute("aria-expanded","false");
       if(navButton) navButton.textContent="Menú";
