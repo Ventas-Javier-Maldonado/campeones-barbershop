@@ -60,7 +60,8 @@
 - [ ] El cliente selecciona un servicio y captura sus datos.
 - [ ] Aparecen fotografías y nombres de barberos activos.
 - [ ] Al elegir un barbero, solo aparecen sus horarios disponibles.
-- [ ] Los horarios respetan la intersección del horario del negocio y el del barbero.
+- [ ] Si el barbero no tiene horario individual, hereda el horario general del negocio.
+- [ ] Si tiene horario individual, los horarios respetan la intersección del horario del negocio y el del barbero.
 - [ ] «Cualquier barbero» asigna automáticamente uno que esté libre.
 - [ ] Una cita pendiente o confirmada bloquea el horario.
 - [ ] Dos solicitudes simultáneas no reservan el mismo horario del barbero.
