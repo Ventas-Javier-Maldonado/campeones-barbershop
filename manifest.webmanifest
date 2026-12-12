@@ -1,0 +1,29 @@
+{
+  "id": "./",
+  "name": "Campeones Barber Shop",
+  "short_name": "Campeones",
+  "description": "Agenda tu visita y conoce Campeones Barber Shop en Puerto Vallarta.",
+  "lang": "es-MX",
+  "start_url": "./index.html?source=installed",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080d1c",
+  "theme_color": "#101a36",
+  "orientation": "portrait-primary",
+  "categories": ["business", "lifestyle"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "images/campeones-app-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "images/campeones-app-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
