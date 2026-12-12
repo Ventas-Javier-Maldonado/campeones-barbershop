@@ -543,7 +543,15 @@
 
   <script type="module">
     import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-    const db = createClient("https://ifynwsgnhkbsvywrmcls.supabase.co","sb_publishable_IaK_sfPGtWQu3OMVMcUXQA_6nna6E91");
+    const landingAuthUrl = new URL(window.location.href);
+    const landingAuthSearch = landingAuthUrl.search;
+    const landingAuthHash = landingAuthUrl.hash;
+    const landingQuery = new URLSearchParams(landingAuthSearch);
+    const landingHash = new URLSearchParams(landingAuthHash.replace(/^#/,""));
+    const hasIncomingAuthCallback = landingQuery.has("code") || landingQuery.has("error") || landingQuery.get("type")==="invite" || landingQuery.has("token_hash") || landingHash.has("access_token") || landingHash.get("type")==="invite" || landingHash.has("error");
+    const db = createClient("https://ifynwsgnhkbsvywrmcls.supabase.co","sb_publishable_IaK_sfPGtWQu3OMVMcUXQA_6nna6E91",{
+      auth:{detectSessionInUrl:false,persistSession:false,autoRefreshToken:false}
+    });
     const form = document.getElementById("bookingForm");
     const status = document.getElementById("bookingStatus");
     const serviceSelect = document.getElementById("bookingService");
@@ -563,12 +571,9 @@
     });
     nav?.querySelectorAll("a").forEach(a => a.addEventListener("click", event => {
       if(a.id==="adminMenuLink"){
-        const query=new URLSearchParams(window.location.search);
-        const hash=new URLSearchParams(window.location.hash.replace(/^#/,""));
-        const hasAuthCallback=query.has("code")||query.has("error")||query.get("type")==="invite"||hash.has("access_token")||hash.get("type")==="invite"||hash.has("error");
-        if(hasAuthCallback){
+        if(hasIncomingAuthCallback){
           event.preventDefault();
-          window.location.assign(a.href+window.location.search+window.location.hash);
+          window.location.assign(a.href+landingAuthSearch+landingAuthHash);
           return;
         }
       }
