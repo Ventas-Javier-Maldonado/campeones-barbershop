@@ -54,9 +54,13 @@ async function showProfile(){
  $("attendanceState").textContent=(result.tipo==="entrada"?"ENTRADA REGISTRADA":"SALIDA REGISTRADA")+" · "+new Date(when).toLocaleString("es-MX",{timeZone:"America/Mexico_City"});
  say(result.tipo==="entrada"?"Entrada guardada. Puedes retirarte.":"Salida guardada. Gracias.");
  if(data.rol==="barbero"){
-  const {data:chair,error:chairError}=await supabase.rpc("bd_mi_sillon");
   $("chairInfo").classList.remove("hidden");
-  $("chairInfo").textContent=chairError?"No se pudo consultar tu sillón. Pregunta al encargado.":chair?.length?"Sillón asignado: "+chair[0].codigo+" · "+chair[0].nombre:"Aún no tienes sillón asignado. Consulta al encargado.";
+  if(result.tipo==="entrada"){
+   const {data:chair,error:chairError}=await supabase.rpc("bd_mi_sillon");
+   $("chairInfo").textContent=chairError?"No se pudo consultar tu sillón. Pregunta al encargado.":chair?.length?"Sillón asignado: "+chair[0].codigo+" · "+chair[0].nombre:"Aún no tienes sillón asignado. Consulta al encargado.";
+  }else{
+   $("chairInfo").textContent="Salida registrada. El encargado liberará tu sillón al cerrar el turno.";
+  }
  }
  await supabase.auth.signOut();
  user=null;
