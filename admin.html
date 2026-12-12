@@ -139,7 +139,7 @@ async function resumen(){
 }
 async function citas(){
  const {data:barbers}=await supabase.from("bd_barberos").select("id,nombre").eq("activo",true).not("usuario_id","is",null).not("foto_url","is",null).order("orden");
- const barberOptions='<option value="" disabled>Selecciona barbero</option>'+(barbers||[]).map(b=>'<option value="'+b.id+'">'+esc(b.nombre)+'</option>').join("");
+ const barberOptions='<option value="" disabled selected>Selecciona barbero</option>'+(barbers||[]).map(b=>'<option value="'+b.id+'">'+esc(b.nombre)+'</option>').join("");
  $("main").innerHTML=header("Calendario de reservaciones","Consulta la semana y administra citas por barbero.")+'<div class="actions" style="margin:0 0 14px;align-items:end"><button id="weekBack" class="btn secondary">Semana anterior</button><button id="weekToday" class="btn secondary">Hoy</button><button id="weekNext" class="btn secondary">Semana siguiente</button><div class="field" style="min-width:180px"><label>Ir a fecha</label><input id="calendarDate" type="date" value="'+dateToday()+'"></div><button id="calendarWhatsApp" class="btn">Procesar avisos WhatsApp</button></div><div id="calendarNotice" class="notice">Cargando calendario…</div><div id="calendarWeek" class="calendar-week"></div>';
  const fmt=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
  const load=async()=>{
