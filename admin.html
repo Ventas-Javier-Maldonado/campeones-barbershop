@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101a36">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Campeones">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./images/campeones-barbershop.png">
 <title>Administración | Campeones Barber Shop</title>
 <style>
 :root{color-scheme:dark;--night:#080d1c;--panel:#101a36;--panel2:#172447;--blue:#0759e8;--gold:#ffd400;--gold2:#fff05a;--cream:#f8f4e9;--muted:#b8bfd1;--line:rgba(255,240,90,.2);--red:#ef5964}
@@ -446,6 +451,14 @@ async function horariosBarberos(){
 
 supabase.auth.onAuthStateChange((event,session)=>{if(event==="PASSWORD_RECOVERY"&&session){currentUser=session.user;passwordRecoveryFlow=true;invitationFlow=false;showInvitePasswordForm(true);}});
 start();
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js", { scope: "./" })
+      .catch(error => console.warn("No se pudo registrar el servicio web de Campeones:", error));
+  });
+}
 </script>
 </body>
 </html>
