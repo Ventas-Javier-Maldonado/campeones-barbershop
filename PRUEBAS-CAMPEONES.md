@@ -32,7 +32,7 @@
 - [ ] El empleado confirma su correo y puede iniciar sesión.
 - [ ] El código de empleado aparece correctamente.
 - [ ] Un empleado inactivo no aparece como barbero reservable.
-- [ ] El barbero solo ve sus propias citas y sus ventas.
+- [ ] El barbero solo ve sus propias citas y sus ventas; no ve teléfonos ni correos de clientes.
 - [ ] Recepción ve el calendario completo, puede actualizar estado y reasignar barbero, pero no administra usuarios ni configuración.
 
 ### 2. QR de asistencia
