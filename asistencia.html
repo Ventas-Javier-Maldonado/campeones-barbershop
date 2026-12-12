@@ -26,6 +26,7 @@
   <div id="employeeName" style="font-weight:700;font-size:18px"></div>
   <div id="employeeCode" class="code"></div>
   <div id="attendanceState" class="notice">Consulta tu estado de asistencia.</div>
+  <div id="chairInfo" class="notice hidden"></div>
   <button id="markBtn" class="btn">Registrar entrada / salida</button>
   <button id="logoutBtn" class="btn secondary">Cerrar sesión</button>
  </section>
@@ -52,6 +53,11 @@ async function showProfile(){
  const when=result.tipo==="entrada"?result.entrada:result.salida;
  $("attendanceState").textContent=(result.tipo==="entrada"?"ENTRADA REGISTRADA":"SALIDA REGISTRADA")+" · "+new Date(when).toLocaleString("es-MX",{timeZone:"America/Mexico_City"});
  say(result.tipo==="entrada"?"Entrada guardada. Puedes retirarte.":"Salida guardada. Gracias.");
+ if(data.rol==="barbero"){
+  const {data:chair,error:chairError}=await supabase.rpc("bd_mi_sillon");
+  $("chairInfo").classList.remove("hidden");
+  $("chairInfo").textContent=chairError?"No se pudo consultar tu sillón. Pregunta al encargado.":chair?.length?"Sillón asignado: "+chair[0].codigo+" · "+chair[0].nombre:"Aún no tienes sillón asignado. Consulta al encargado.";
+ }
  await supabase.auth.signOut();
  user=null;
 }
