@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d1c">
+<title>QR de asistencia | Campeones Barber Shop</title>
+<style>
+:root{color-scheme:dark;--night:#080d1c;--gold:#ffd400;--gold2:#fff05a;--cream:#f8f4e9;--muted:#b8bfd1;--line:rgba(255,240,90,.22)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 80% 0,rgba(7,89,232,.2),transparent 38%),var(--night);color:var(--cream);font:15px Inter,system-ui,sans-serif}.sheet{width:min(560px,100%);padding:34px;text-align:center;border:1px solid var(--line);background:linear-gradient(145deg,#172447,#0b1020);box-shadow:0 24px 70px #0008}.brand{font:700 28px Georgia,serif}.eyebrow{margin:8px 0 22px;color:var(--gold2);font-size:10px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}#qr{display:grid;place-items:center;width:280px;height:280px;margin:0 auto 22px;padding:12px;background:#fff;border:1px solid var(--gold)}#qr img,#qr canvas{max-width:100%;max-height:100%}p{color:var(--muted);font-size:13px;line-height:1.65}.url{word-break:break-all;color:var(--gold2);font-size:11px}.btn{min-height:46px;margin-top:18px;padding:0 22px;border:1px solid var(--gold);background:linear-gradient(110deg,#fff56a,#ffd400);color:#17120a;font-weight:950;font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}@media print{body{background:white;color:#111;padding:0}.sheet{width:100%;border:0;box-shadow:none;background:white;color:#111}.eyebrow,.url{color:#222}p{color:#333}.btn{display:none}#qr{border:1px solid #222}}
+</style>
+</head>
+<body>
+<main class="sheet">
+ <div class="brand">Campeones Barber Shop</div>
+ <div class="eyebrow">Control de entrada y salida del personal</div>
+ <div id="qr" aria-label="Código QR de asistencia"></div>
+ <p>Escanea este único código con tu celular, inicia sesión con tu cuenta de empleado y registra tu entrada o salida.</p>
+ <div class="url">https://ventas-javier-maldonado.github.io/campeones-barbershop/asistencia.html</div>
+ <button class="btn" onclick="window.print()">Imprimir código QR</button>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+new QRCode(document.getElementById("qr"),{
+ text:"https://ventas-javier-maldonado.github.io/campeones-barbershop/asistencia.html",
+ width:256,height:256,colorDark:"#080d1c",colorLight:"#ffffff",
+ correctLevel:QRCode.CorrectLevel.H
+});
+</script>
+</body>
+</html>
