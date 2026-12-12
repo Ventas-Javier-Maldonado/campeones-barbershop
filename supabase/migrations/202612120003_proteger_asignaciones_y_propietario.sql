@@ -1,13 +1,6 @@
 -- Campeones Barber Shop
--- Prevent duplicate live chair assignments, even under concurrent requests.
-create unique index if not exists bd_asignaciones_un_sillon_activo_uidx
-on public.bd_asignaciones_sillones (sillon_id)
-where liberado_at is null;
-
-create unique index if not exists bd_asignaciones_un_barbero_activo_uidx
-on public.bd_asignaciones_sillones (barbero_id)
-where liberado_at is null;
-
+-- Unique active-assignment indexes already exist in the base schema:
+-- bd_asignacion_sillon_activa_uidx and bd_asignacion_barbero_activa_uidx.
 -- Owner activation requires the authorized, email-confirmed Auth identity.
 create or replace function private.bd_registrar_propietario()
 returns jsonb
