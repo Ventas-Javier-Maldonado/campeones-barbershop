@@ -640,6 +640,7 @@
       event.preventDefault();
       if(!timeSelect.value){status.textContent="Selecciona un horario disponible antes de enviar.";return}
       status.textContent="Enviando solicitud…";
+      const preferredBarber=selectedBarberId?barbers.find(x=>x.id===selectedBarberId)?.nombre:null;
       const fd=new FormData(form);
       const {data,error}=await db.rpc("bd_crear_cita_publica",{
         p_cliente_nombre:String(fd.get("name")||"").trim(),
@@ -652,7 +653,7 @@
         p_barbero_id:selectedBarberId
       });
       if(error){status.textContent=error.message;return;}
-      status.textContent="Recibimos tu solicitud. La barbería se comunicará contigo para confirmar la cita.";
+      status.textContent=preferredBarber?"Recibimos tu solicitud con "+preferredBarber+". La barbería confirmará tu cita.":"Recibimos tu solicitud con un barbero disponible. La barbería confirmará tu cita.";
       form.reset();
       selectedBarberId=null;
       renderBarbers();
