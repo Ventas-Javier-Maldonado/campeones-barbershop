@@ -50,13 +50,13 @@ async function showProfile(){
  const {data:result,error:markError}=await supabase.rpc("bd_marcar_asistencia");
  if(markError)throw markError;
  const when=result.tipo==="entrada"?result.entrada:result.salida;
- $("attendanceState").textContent=(result.tipo==="entrada"?"ENTRADA REGISTRADA":"SALIDA REGISTRADA")+" · "+new Date(when).toLocaleString("es-MX");
+ $("attendanceState").textContent=(result.tipo==="entrada"?"ENTRADA REGISTRADA":"SALIDA REGISTRADA")+" · "+new Date(when).toLocaleString("es-MX",{timeZone:"America/Mexico_City"});
  say(result.tipo==="entrada"?"Entrada guardada. Puedes retirarte.":"Salida guardada. Gracias.");
  await supabase.auth.signOut();
  user=null;
 }
 $("loginForm").onsubmit=async e=>{e.preventDefault();say("Validando acceso…");const {data,error}=await supabase.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error){say(error.message);return}user=data.user;try{await showProfile();say("")}catch(err){say(err.message);await supabase.auth.signOut();user=null}};
-$("markBtn").onclick=async()=>{if(!profile)return;say("Registrando…");$("markBtn").disabled=true;const {data,error}=await supabase.rpc("bd_marcar_asistencia");$("markBtn").disabled=false;if(error){say(error.message);return}const when=data.tipo==="entrada"?data.entrada:data.salida;$("attendanceState").textContent=(data.tipo==="entrada"?"Entrada registrada: ":"Salida registrada: ")+new Date(when).toLocaleString("es-MX")+" · "+data.codigo_empleado;$("markBtn").textContent=data.tipo==="entrada"?"Registrar salida":"Registrar entrada";say(data.tipo==="entrada"?"Entrada registrada correctamente.":"Salida registrada correctamente.")};
+$("markBtn").onclick=async()=>{if(!profile)return;say("Registrando…");$("markBtn").disabled=true;const {data,error}=await supabase.rpc("bd_marcar_asistencia");$("markBtn").disabled=false;if(error){say(error.message);return}const when=data.tipo==="entrada"?data.entrada:data.salida;$("attendanceState").textContent=(data.tipo==="entrada"?"Entrada registrada: ":"Salida registrada: ")+new Date(when).toLocaleString("es-MX",{timeZone:"America/Mexico_City"})+" · "+data.codigo_empleado;$("markBtn").textContent=data.tipo==="entrada"?"Registrar salida":"Registrar entrada";say(data.tipo==="entrada"?"Entrada registrada correctamente.":"Salida registrada correctamente.")};
 $("logoutBtn").textContent="Finalizar";$("logoutBtn").onclick=async()=>{await supabase.auth.signOut();location.reload()};
 const {data:{session}}=await supabase.auth.getSession();if(session){user=session.user;try{await showProfile()}catch(e){say(e.message);await supabase.auth.signOut()}}
 </script>
