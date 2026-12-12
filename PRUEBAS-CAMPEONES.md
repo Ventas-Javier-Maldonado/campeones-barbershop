@@ -35,7 +35,7 @@
 - [ ] El QR impreso abre la pantalla de asistencia.
 - [ ] El empleado inicia sesión y registra entrada.
 - [ ] Se guardan empleado, código, fecha y hora local.
-- [ ] Un segundo escaneo registra salida.
+- [ ] Al salir, el empleado vuelve a escanear, inicia sesión y registra salida.
 - [ ] Un escaneo repetido dentro del periodo de protección no duplica el movimiento.
 - [ ] Una entrada abierta de un día anterior exige corrección del encargado.
 - [ ] La corrección guarda hora real, motivo, usuario y fecha de corrección.
