@@ -10,20 +10,29 @@
   "background_color": "#080d1c",
   "theme_color": "#101a36",
   "orientation": "portrait-primary",
-  "categories": ["business", "lifestyle"],
+  "categories": [
+    "business",
+    "lifestyle"
+  ],
   "prefer_related_applications": false,
   "icons": [
     {
-      "src": "images/campeones-app-192.svg",
+      "src": "images/campeones-app-192.png",
       "sizes": "192x192",
-      "type": "image/svg+xml",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/campeones-app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any"
     },
     {
       "src": "images/campeones-app-512.svg",
-      "sizes": "512x512",
+      "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
