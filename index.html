@@ -576,6 +576,8 @@
           const card=cards[i]; if(!card)return;
           const video=card.querySelector("video"), placeholder=card.querySelector(".promo-placeholder");
           if(p.video_url){video.src=p.video_url;video.hidden=false;if(placeholder)placeholder.hidden=true;}
+          else if(p.imagen_url){card.style.backgroundImage='linear-gradient(180deg,transparent,rgba(0,0,0,.78)),url("'+p.imagen_url+'")';card.style.backgroundSize="cover";card.style.backgroundPosition="center";if(placeholder){placeholder.querySelector(".promo-copy").textContent=p.titulo;placeholder.querySelector(".promo-foot").textContent="Promoción Campeones";}}
+          else if(placeholder){placeholder.querySelector(".promo-copy").textContent=p.titulo;}
         });
       }
       if(!config.error && config.data) {
