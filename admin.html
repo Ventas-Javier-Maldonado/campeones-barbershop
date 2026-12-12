@@ -11,6 +11,7 @@
 .employee-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.employee-card{border:1px solid var(--line);background:linear-gradient(145deg,rgba(23,36,71,.92),rgba(12,17,34,.98));padding:16px;min-width:0}.employee-card.selected{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 10px 28px #0005}.employee-top{display:flex;justify-content:space-between;align-items:start;gap:12px}.employee-name{font:700 22px Georgia,serif;color:var(--cream)}.employee-meta{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.employee-data{display:grid;gap:8px;margin:12px 0}.employee-data div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(255,255,255,.07);padding:7px 0;font-size:11px}.employee-data span:first-child{color:var(--muted)}.employee-data span:last-child{text-align:right;overflow-wrap:anywhere}.employee-phone{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}.employee-phone input{min-width:0;border:1px solid rgba(255,255,255,.15);background:#080e20;color:var(--cream);padding:10px}.employee-card .btn{font-size:9px;padding:9px 10px}.employee-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .calendar-week{display:grid;grid-template-columns:repeat(7,minmax(160px,1fr));gap:10px;overflow-x:auto;padding-bottom:10px}.calendar-day{min-width:160px;border:1px solid var(--line);background:rgba(12,17,34,.7);padding:10px}.calendar-day-title{padding:8px;border-bottom:1px solid var(--line);color:var(--gold2);font-weight:900;text-transform:uppercase;font-size:10px}.calendar-week .panel{background:#101a36}@media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.side button{padding:10px 8px;font-size:9px;text-align:center}.grid,.employee-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.wrap{width:min(100% - 24px,1320px)}.head{padding:14px 0}.brand img{width:48px;height:48px}.brand strong{font-size:17px}.head-actions .muted{display:none}.layout{padding-top:14px}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.grid,.formgrid,.employee-grid{grid-template-columns:1fr}.employee-phone{grid-template-columns:1fr}.field.full{grid-column:auto}.title{align-items:start;flex-direction:column}.panel{padding:14px}.foot{flex-direction:column}.auth{margin:4vh auto;padding:20px}}
+.password-control{position:relative;display:block;width:100%}.password-control input{padding-right:48px!important}.password-toggle{position:absolute;top:50%;right:8px;transform:translateY(-50%);display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;background:transparent;color:var(--gold2);cursor:pointer}.password-toggle:hover{color:var(--cream)}.password-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.password-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.head-actions{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -41,7 +42,7 @@
 <div id="appScreen" class="hidden">
 <header class="wrap head">
   <div class="brand"><img src="images/campeones-barbershop.png" alt=""><div><strong>Campeones Barber Shop</strong><small>Panel de administración</small></div></div>
-  <div class="head-actions"><span id="currentEmail" class="muted"></span><button id="logoutBtn" class="btn secondary">Salir</button></div>
+  <div class="head-actions"><button id="backBtn" class="btn secondary" type="button">← Regresar</button><span id="currentEmail" class="muted"></span><button id="logoutBtn" class="btn secondary">Salir</button></div>
 </header>
 <div class="wrap layout">
 <nav class="side" id="sideNav">
@@ -63,10 +64,36 @@ const SUPABASE_URL="https://ifynwsgnhkbsvywrmcls.supabase.co";
 const SUPABASE_KEY="sb_publishable_IaK_sfPGtWQu3OMVMcUXQA_6nna6E91";
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
-let currentUser=null, currentProfile=null, view="resumen", cache={};
+let currentUser=null, currentProfile=null, view="resumen", cache={}, navigationInitialized=false;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const say=(msg,error=false)=>{ $("authMessage").textContent=msg; $("authMessage").classList.toggle("error",error); };
 const dateToday=()=>new Date().toLocaleDateString("en-CA",{timeZone:"America/Mexico_City"});
+function enablePasswordEyes(){
+ const eye='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
+ const eyeOff='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"></path><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"></path><path d="M9.9 5.2A11 11 0 0 1 12 5c6.5 0 10 7 10 7a16 16 0 0 1-3.1 3.8"></path><path d="M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7a10.7 10.7 0 0 0 4-.8"></path></svg>';
+ document.querySelectorAll('input[type="password"]').forEach(input=>{
+  if(input.parentElement.classList.contains("password-control"))return;
+  const wrapper=document.createElement("span");
+  wrapper.className="password-control";
+  input.parentNode.insertBefore(wrapper,input);
+  wrapper.appendChild(input);
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="password-toggle";
+  button.setAttribute("aria-label","Mostrar contraseña");
+  button.setAttribute("aria-pressed","false");
+  button.innerHTML=eye;
+  button.addEventListener("click",()=>{
+   const show=input.type==="password";
+   input.type=show?"text":"password";
+   button.setAttribute("aria-label",show?"Ocultar contraseña":"Mostrar contraseña");
+   button.setAttribute("aria-pressed",String(show));
+   button.innerHTML=show?eyeOff:eye;
+  });
+  wrapper.appendChild(button);
+ });
+}
+enablePasswordEyes();
 function clearAuthCallbackUrl(){window.history.replaceState({},document.title,window.location.pathname);}
 function showInvitePasswordForm(isRecovery=false){
  $("loginForm").classList.add("hidden");
@@ -99,6 +126,15 @@ async function loadProfile(){
   $("printQrLink").classList.add("hidden");view="citas";
  }else{
   $("sideNav").querySelector('[data-view="mis-citas"]').classList.add("hidden");
+ }
+ if(!navigationInitialized){
+  const requestedView=new URLSearchParams(window.location.hash.replace(/^#/,"")).get("panel");
+  const requestedButton=Array.from($("sideNav").querySelectorAll("button[data-view]")).find(b=>b.dataset.view===requestedView&&!b.classList.contains("hidden"));
+  if(requestedButton)view=requestedButton.dataset.view;
+  const panelUrl=new URL(window.location.href);
+  panelUrl.hash="panel="+encodeURIComponent(view);
+  window.history.replaceState({...window.history.state,campeonesPanel:true,view},document.title,panelUrl.pathname+panelUrl.search+panelUrl.hash);
+  navigationInitialized=true;
  }
  $("currentEmail").textContent=data.email+" · "+data.rol;
  $("authScreen").classList.add("hidden");$("appScreen").classList.remove("hidden");
@@ -169,11 +205,34 @@ $("invitePasswordForm").addEventListener("submit",async e=>{
  try{await loadProfile()}catch(err){say("Tu contraseña quedó guardada, pero no se pudo abrir el panel: "+err.message,true)}
 });
 $("logoutBtn").addEventListener("click",async()=>{await supabase.auth.signOut();location.reload()});
+async function navigateToView(nextView,pushHistory=true){
+ const btn=Array.from($("sideNav").querySelectorAll("button[data-view]")).find(b=>b.dataset.view===nextView&&!b.classList.contains("hidden"));
+ if(!btn)return;
+ view=nextView;
+ $("sideNav").querySelectorAll("button[data-view]").forEach(b=>b.classList.toggle("active",b===btn));
+ if(pushHistory){
+  const panelUrl=new URL(window.location.href);
+  panelUrl.hash="panel="+encodeURIComponent(view);
+  window.history.pushState({campeonesPanel:true,view},document.title,panelUrl.pathname+panelUrl.search+panelUrl.hash);
+ }
+ await render();
+}
 $("sideNav").addEventListener("click",async e=>{
  const btn=e.target.closest("button[data-view]");if(!btn)return;
- view=btn.dataset.view;
- $("sideNav").querySelectorAll("button").forEach(b=>b.classList.toggle("active",b===btn));
- await render();
+ await navigateToView(btn.dataset.view,true);
+});
+window.addEventListener("popstate",event=>{
+ const target=event.state?.campeonesPanel?event.state.view:null;
+ if(!target)return;
+ const btn=Array.from($("sideNav").querySelectorAll("button[data-view]")).find(b=>b.dataset.view===target&&!b.classList.contains("hidden"));
+ if(!btn)return;
+ view=target;
+ $("sideNav").querySelectorAll("button[data-view]").forEach(b=>b.classList.toggle("active",b===btn));
+ render().catch(error=>say(error.message,true));
+});
+$("backBtn").addEventListener("click",()=>{
+ if(window.history.length>1)window.history.back();
+ else window.location.href="index.html";
 });
 function header(title,desc,action=""){return '<div class="title"><div><h1>'+title+'</h1><p>'+desc+'</p></div>'+action+'</div>'}
 function table(headers,rows){if(!rows.length)return '<div class="empty">Todavía no hay registros.</div>';return '<div class="tablewrap"><table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join("")+'</tr></thead><tbody>'+rows.join("")+'</tbody></table></div>'}
