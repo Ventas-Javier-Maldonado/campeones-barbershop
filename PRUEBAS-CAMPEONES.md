@@ -11,7 +11,7 @@
 - [ ] Confirmar nombres, descripciones, duraciones y precios de los servicios; actualmente los precios están pendientes.
 - [ ] Revisar que las fotografías de galería y promociones sean material autorizado de Campeones; reemplazar las imágenes de muestra si corresponde.
 - [ ] Configurar horario general del negocio.
-- [ ] Configurar los siete días de horario de cada barbero.
+- [ ] Configurar horarios individuales solo para los barberos que tengan jornadas distintas; si no se configura uno, se utiliza el horario general del negocio.
 - [ ] Registrar los sillones y asignarlos desde el encargado.
 - [ ] Registrar productos, costos, precios y existencias iniciales.
 - [ ] Configurar los números que recibirán avisos de WhatsApp.
