@@ -254,7 +254,7 @@ async function sillones(){
 }
 async function inventario(){
  const [{data,error},{data:movements}]=await Promise.all([
-  supabase.from("bd_productos").select("*").order("nombre"),
+  supabase.rpc("bd_productos_inventario"),
   supabase.from("bd_movimientos_inventario").select("tipo,cantidad,existencia_anterior,existencia_nueva,observaciones,created_at,bd_productos(nombre),bd_usuarios(nombre)").order("created_at",{ascending:false}).limit(50)
  ]);
  const rows=(data||[]).map(x=>'<tr><td>'+esc(x.sku||"—")+'</td><td>'+esc(x.nombre)+'</td><td>'+esc(x.categoria||"")+'</td><td>$'+Number(x.precio_venta).toFixed(2)+'</td><td>'+Number(x.existencia).toFixed(2)+'</td><td>'+(Number(x.existencia)<=Number(x.stock_minimo)?'<span class="pill">Stock bajo</span>':'Correcto')+'</td><td>'+(x.activo?"Activo":"Inactivo")+'</td><td><button class="btn secondary" data-edit-product="'+x.id+'">Editar</button> <button class="btn danger" data-toggle-product="'+x.id+'" data-active="'+x.activo+'">'+(x.activo?"Desactivar":"Activar")+'</button></td></tr>');
