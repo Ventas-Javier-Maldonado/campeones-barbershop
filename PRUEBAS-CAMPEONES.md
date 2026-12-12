@@ -31,6 +31,9 @@
 - [ ] El propietario invita a un empleado.
 - [ ] El empleado confirma su correo y puede iniciar sesión.
 - [ ] El código de empleado aparece correctamente.
+- [ ] Solo el propietario puede invitar o desactivar administradores.
+- [ ] La cuenta propietaria no se puede desactivar ni cambiar de rol.
+- [ ] Un administrador no puede elevarse a propietario ni invitar a otro administrador.
 - [ ] Un empleado inactivo no aparece como barbero reservable.
 - [ ] El barbero solo ve sus propias citas y sus ventas; no ve teléfonos ni correos de clientes.
 - [ ] Recepción ve el calendario completo, puede actualizar estado y reasignar barbero, pero no administra usuarios ni configuración.
