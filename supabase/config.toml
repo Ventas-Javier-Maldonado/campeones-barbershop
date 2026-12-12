@@ -1,0 +1,7 @@
+project_id = "ifynwsgnhkbsvywrmcls"
+
+[functions.campeones-enviar-whatsapp]
+verify_jwt = false
+
+[functions.campeones-invitar-usuario]
+verify_jwt = true
