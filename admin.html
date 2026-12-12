@@ -52,6 +52,11 @@
 </div>
 <script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+const callbackUrl=new URL(window.location.href);
+const callbackHash=new URLSearchParams(callbackUrl.hash.replace(/^#/,""));
+const callbackCode=callbackUrl.searchParams.get("code");
+const callbackError=callbackUrl.searchParams.get("error_description")||callbackHash.get("error_description")||callbackUrl.searchParams.get("error")||callbackHash.get("error");
+let invitationFlow=callbackUrl.searchParams.get("type")==="invite"||callbackHash.get("type")==="invite"||Boolean(callbackCode);
 const SUPABASE_URL="https://ifynwsgnhkbsvywrmcls.supabase.co";
 const SUPABASE_KEY="sb_publishable_IaK_sfPGtWQu3OMVMcUXQA_6nna6E91";
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -60,11 +65,6 @@ let currentUser=null, currentProfile=null, view="resumen", cache={};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const say=(msg,error=false)=>{ $("authMessage").textContent=msg; $("authMessage").classList.toggle("error",error); };
 const dateToday=()=>new Date().toLocaleDateString("en-CA",{timeZone:"America/Mexico_City"});
-const callbackUrl=new URL(window.location.href);
-const callbackHash=new URLSearchParams(callbackUrl.hash.replace(/^#/,""));
-const callbackCode=callbackUrl.searchParams.get("code");
-const callbackError=callbackUrl.searchParams.get("error_description")||callbackHash.get("error_description")||callbackUrl.searchParams.get("error")||callbackHash.get("error");
-let invitationFlow=callbackUrl.searchParams.get("type")==="invite"||callbackHash.get("type")==="invite"||Boolean(callbackCode);
 function clearAuthCallbackUrl(){window.history.replaceState({},document.title,window.location.pathname);}
 function showInvitePasswordForm(){
  $("loginForm").classList.add("hidden");
