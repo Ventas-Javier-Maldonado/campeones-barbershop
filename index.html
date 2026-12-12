@@ -531,8 +531,7 @@
           '<a class="service-link" href="https://www.facebook.com/campeonesbarbershop" target="_blank" rel="noreferrer">Consultar servicio <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>' +
         '</article>'
       ).join("");
-      bookingService.innerHTML = '<option value="" disabled selected>Selecciona un servicio</option>' +
-        SERVICE_DATA.map(item => '<option value="' + escapeHtml(item.name) + '">' + escapeHtml(item.name) + '</option>').join("");
+      bookingService.innerHTML = '<option value="" disabled selected>Cargando servicios…</option>';
     }
 
     renderServices();
