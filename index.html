@@ -432,14 +432,14 @@
         <div class="booking-card">
           <h3>Agenda tu corte</h3>
           <p>Cuéntanos qué servicio buscas.</p>
-          <form class="booking-form" id="bookingForm" novalidate>
-            <div class="booking-field"><label for="bookingDate">Fecha</label><input id="bookingDate" name="date" type="date"></div>
-            <div class="booking-field"><label for="bookingTime">Hora</label><input id="bookingTime" name="time" type="time" step="1800"></div>
+          <form class="booking-form" id="bookingForm">
+            <div class="booking-field"><label for="bookingDate">Fecha</label><input id="bookingDate" name="date" type="date" required></div>
+            <div class="booking-field"><label for="bookingTime">Hora</label><input id="bookingTime" name="time" type="time" step="1800" required></div>
             <div class="booking-field"><label for="bookingName">Nombre</label><input id="bookingName" name="name" type="text" autocomplete="name" required maxlength="100"></div>
             <div class="booking-field"><label for="bookingPhone">Teléfono</label><input id="bookingPhone" name="phone" type="tel" autocomplete="tel" required maxlength="25"></div>
             <div class="booking-field"><label for="bookingEmail">Correo (opcional)</label><input id="bookingEmail" name="email" type="email" autocomplete="email"></div>
             <div class="booking-field"><label for="bookingNotes">Notas (opcional)</label><input id="bookingNotes" name="notes" type="text" maxlength="300"></div>
-            <div class="booking-field" style="grid-column:1/-1"><label for="bookingService">Tipo de corte o servicio</label><select id="bookingService" name="service"></select></div>
+            <div class="booking-field" style="grid-column:1/-1"><label for="bookingService">Tipo de corte o servicio</label><select id="bookingService" name="service" required></select></div>
             <button class="booking-submit" type="submit">Solicitar reservación <span aria-hidden="true">✦</span></button>
           </form>
           <p class="booking-note">La solicitud todavía no se guarda ni se envía. Llámanos para confirmar.</p>
@@ -536,6 +536,7 @@
     const form = document.getElementById("bookingForm");
     const status = document.getElementById("bookingStatus");
     const serviceSelect = document.getElementById("bookingService");
+    const escapeText = value => String(value ?? "").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
     const navButton = document.querySelector(".menu-toggle");
     const nav = document.getElementById("mainNav");
     navButton?.addEventListener("click", () => {
@@ -557,7 +558,7 @@
         db.from("bd_horarios").select("dia_semana,hora_inicio,hora_fin,cerrado")
       ]);
       if(!services.error && services.data?.length) {
-        serviceSelect.innerHTML='<option value="" disabled selected>Selecciona un servicio</option>'+services.data.map(s=>'<option value="'+s.id+'">'+s.nombre.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))+'</option>').join("");
+        serviceSelect.innerHTML='<option value="" disabled selected>Selecciona un servicio</option>'+services.data.map(s=>'<option value="'+s.id+'">'+escapeText(s.nombre)+'</option>').join("");
         const grid=document.getElementById("serviceGrid");
         if(grid) grid.innerHTML=services.data.map((s,i)=>'<article class="service-card"><div class="service-index"><span>Campeones · '+String(i+1).padStart(2,"0")+'</span><b>✦</b></div><h3>'+s.nombre+'</h3><p>'+(s.descripcion||"Consulta disponibilidad.")+'</p><span class="service-link">'+(s.precio==null?"Consultar precio":"$"+Number(s.precio).toFixed(2)+" MXN")+'</span></article>').join("");
       }
