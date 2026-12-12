@@ -32,6 +32,8 @@
 - [ ] El empleado confirma su correo y puede iniciar sesión.
 - [ ] El código de empleado aparece correctamente.
 - [ ] Un empleado inactivo no aparece como barbero reservable.
+- [ ] El barbero solo ve sus propias citas y sus ventas.
+- [ ] Recepción ve el calendario completo, puede actualizar estado y reasignar barbero, pero no administra usuarios ni configuración.
 
 ### 2. QR de asistencia
 - [ ] El QR impreso abre la pantalla de asistencia.
