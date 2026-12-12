@@ -52,7 +52,7 @@ Deno.serve(async (req: Request) => {
           const { data: profile } = await userClient
             .from("bd_usuarios").select("rol,activo").eq("id", authData.user.id).maybeSingle();
           authorized = !!profile?.activo &&
-            ["propietario", "administrador", "encargado"].includes(profile.rol);
+            ["propietario", "administrador", "encargado", "recepcionista"].includes(profile.rol);
         }
       }
     }
