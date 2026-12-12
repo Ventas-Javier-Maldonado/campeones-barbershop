@@ -108,16 +108,6 @@ async function start(){
   clearAuthCallbackUrl();
   return;
  }
- if(callbackCode){
-  const {error}=await supabase.auth.exchangeCodeForSession(callbackCode);
-  if(error){
-   say("No se pudo validar el enlace de invitación: "+error.message,true);
-   $("authNotice").textContent="El enlace puede haber vencido o ya se utilizó. Solicita al administrador una nueva invitación.";
-   clearAuthCallbackUrl();
-   return;
-  }
-  invitationFlow=true;
- }
  const {data:{session},error:sessionError}=await supabase.auth.getSession();
  if(sessionError){say(sessionError.message,true);return}
  if(session){
