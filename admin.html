@@ -130,11 +130,16 @@ async function resumen(){
  $("main").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{view=b.dataset.go;render()});
 }
 async function citas(){
- const {data,error}=await supabase.from("bd_citas").select("id,cliente_nombre,cliente_telefono,fecha,hora_inicio,hora_fin,estado,bd_servicios(nombre),bd_barberos(nombre)").order("fecha",{ascending:false}).order("hora_inicio",{ascending:true}).limit(150);
+ const [{data,error},{data:barbers}]=await Promise.all([
+  supabase.from("bd_citas").select("id,cliente_nombre,cliente_telefono,fecha,hora_inicio,hora_fin,estado,barbero_id,bd_servicios(nombre),bd_barberos(nombre)").order("fecha",{ascending:false}).order("hora_inicio",{ascending:true}).limit(150),
+  supabase.from("bd_barberos").select("id,nombre").eq("activo",true).order("orden")
+ ]);
  if(error){$("main").innerHTML=header("Reservaciones","Consulta y organiza las citas.")+'<div class="notice error">'+esc(error.message)+'</div>';return}
- const rows=(data||[]).map(x=>'<tr><td>'+esc(x.fecha)+' '+esc(String(x.hora_inicio).slice(0,5))+'</td><td>'+esc(x.cliente_nombre)+'<br><span class="muted">'+esc(x.cliente_telefono)+'</span></td><td>'+esc(x.bd_servicios?.nombre||"Servicio")+'</td><td>'+esc(x.bd_barberos?.nombre||"Sin asignar")+'</td><td><select data-state="'+x.id+'" class="state"><option '+(x.estado==="pendiente"?"selected":"")+' value="pendiente">Pendiente</option><option '+(x.estado==="confirmada"?"selected":"")+' value="confirmada">Confirmada</option><option '+(x.estado==="completada"?"selected":"")+' value="completada">Completada</option><option '+(x.estado==="no_asistio"?"selected":"")+' value="no_asistio">No asistió</option><option '+(x.estado==="cancelada"?"selected":"")+' value="cancelada">Cancelada</option></select></td></tr>');
- $("main").innerHTML=header("Reservaciones","Confirma, organiza y actualiza las citas.")+table(["Fecha y hora","Cliente","Servicio","Barbero","Estado"],rows);
+ const barberOptions='<option value="">Sin asignar</option>'+(barbers||[]).map(b=>'<option value="'+b.id+'">'+esc(b.nombre)+'</option>').join("");
+ const rows=(data||[]).map(x=>'<tr><td>'+esc(x.fecha)+' '+esc(String(x.hora_inicio).slice(0,5))+'</td><td>'+esc(x.cliente_nombre)+'<br><span class="muted">'+esc(x.cliente_telefono)+'</span></td><td>'+esc(x.bd_servicios?.nombre||"Servicio")+'</td><td><select data-barber="'+x.id+'">'+barberOptions.replace('value="'+(x.barbero_id||"__none__")+'"','value="'+(x.barbero_id||"")+'" selected')+'</select></td><td><select data-state="'+x.id+'" class="state"><option '+(x.estado==="pendiente"?"selected":"")+' value="pendiente">Pendiente</option><option '+(x.estado==="confirmada"?"selected":"")+' value="confirmada">Confirmada</option><option '+(x.estado==="completada"?"selected":"")+' value="completada">Completada</option><option '+(x.estado==="no_asistio"?"selected":"")+' value="no_asistio">No asistió</option><option '+(x.estado==="cancelada"?"selected":"")+' value="cancelada">Cancelada</option></select></td></tr>');
+ $("main").innerHTML=header("Reservaciones","Confirma, asigna barbero y actualiza las citas.")+table(["Fecha y hora","Cliente","Servicio","Barbero asignado","Estado"],rows);
  $("main").querySelectorAll(".state").forEach(s=>s.onchange=async()=>{const {error}=await supabase.from("bd_citas").update({estado:s.value}).eq("id",s.dataset.state);if(error)alert(error.message)});
+ $("main").querySelectorAll("[data-barber]").forEach(s=>s.onchange=async()=>{const {error}=await supabase.from("bd_citas").update({barbero_id:s.value||null}).eq("id",s.dataset.barber);if(error)alert(error.message)});
 }
 async function servicios(){
  const {data,error}=await supabase.from("bd_servicios").select("*").order("orden");
