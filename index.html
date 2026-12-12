@@ -586,6 +586,10 @@
         if(phone && c.telefono){phone.href="tel:"+c.telefono.replace(/[^+0-9]/g,"");phone.textContent=c.telefono;}
         const mobile=document.querySelector('a[href^="tel:+523222005664"]');
         if(mobile && c.movil){mobile.href="tel:"+c.movil.replace(/[^+0-9]/g,"");mobile.textContent=c.movil;}
+        const address=document.querySelector('a[href*="maps.google.com"]');
+        if(address && c.direccion){address.href="https://maps.google.com/?q="+encodeURIComponent(c.direccion);address.textContent=c.direccion;}
+        const facebook=document.querySelector(".contact-action");
+        if(facebook && c.facebook_url)facebook.href=c.facebook_url;
       }
       if(!hours.error) window.__campeonesHours=hours.data||[];
     }
