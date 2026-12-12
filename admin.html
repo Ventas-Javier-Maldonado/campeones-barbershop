@@ -28,6 +28,13 @@
     <div class="field"><label for="ownerPassword">Crear contraseña (mínimo 8 caracteres)</label><input id="ownerPassword" type="password" minlength="8" required autocomplete="new-password"></div>
     <button class="btn" type="submit">Activar cuenta propietaria</button>
   </form>
+  <form id="invitePasswordForm" class="hidden">
+    <div class="notice">Tu invitación fue validada. Crea una contraseña personal para activar tu acceso al panel de Campeones.</div>
+    <p class="muted" id="inviteEmail"></p>
+    <div class="field"><label for="invitePassword">Nueva contraseña (mínimo 8 caracteres)</label><input id="invitePassword" type="password" minlength="8" required autocomplete="new-password"></div>
+    <div class="field"><label for="invitePasswordConfirm">Confirmar contraseña</label><input id="invitePasswordConfirm" type="password" minlength="8" required autocomplete="new-password"></div>
+    <button class="btn" type="submit">Guardar contraseña y entrar</button>
+  </form>
   <p id="authMessage" class="muted" role="status" aria-live="polite"></p>
 </section>
 <div id="appScreen" class="hidden">
@@ -53,6 +60,19 @@ let currentUser=null, currentProfile=null, view="resumen", cache={};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const say=(msg,error=false)=>{ $("authMessage").textContent=msg; $("authMessage").classList.toggle("error",error); };
 const dateToday=()=>new Date().toLocaleDateString("en-CA",{timeZone:"America/Mexico_City"});
+const callbackUrl=new URL(window.location.href);
+const callbackHash=new URLSearchParams(callbackUrl.hash.replace(/^#/,""));
+const callbackCode=callbackUrl.searchParams.get("code");
+const callbackError=callbackUrl.searchParams.get("error_description")||callbackHash.get("error_description")||callbackUrl.searchParams.get("error")||callbackHash.get("error");
+let invitationFlow=callbackUrl.searchParams.get("type")==="invite"||callbackHash.get("type")==="invite"||Boolean(callbackCode);
+function clearAuthCallbackUrl(){window.history.replaceState({},document.title,window.location.pathname);}
+function showInvitePasswordForm(){
+ $("loginForm").classList.add("hidden");
+ $("ownerForm").classList.add("hidden");
+ $("invitePasswordForm").classList.remove("hidden");
+ $("authNotice").textContent="Invitación aceptada. Crea tu contraseña para ingresar al panel.";
+ $("inviteEmail").textContent=currentUser?.email||"Invitación de Campeones Barber Shop";
+}
 async function loadProfile(){
  const {data,error}=await supabase.from("bd_usuarios").select("*").eq("id",currentUser.id).maybeSingle();
  if(error) throw error;
@@ -82,8 +102,38 @@ async function loadProfile(){
  return true;
 }
 async function start(){
- const {data:{session}}=await supabase.auth.getSession();
- if(session){currentUser=session.user;try{await loadProfile()}catch(e){say(e.message,true)}}
+ if(callbackError){
+  say("El enlace de invitación no pudo validarse: "+callbackError+". Solicita al administrador que revise o reenvíe la invitación.",true);
+  $("authNotice").textContent="No se pudo completar la invitación. Solicita al administrador revisar el acceso.";
+  clearAuthCallbackUrl();
+  return;
+ }
+ if(callbackCode){
+  const {error}=await supabase.auth.exchangeCodeForSession(callbackCode);
+  if(error){
+   say("No se pudo validar el enlace de invitación: "+error.message,true);
+   $("authNotice").textContent="El enlace puede haber vencido o ya se utilizó. Solicita al administrador una nueva invitación.";
+   clearAuthCallbackUrl();
+   return;
+  }
+  invitationFlow=true;
+ }
+ const {data:{session},error:sessionError}=await supabase.auth.getSession();
+ if(sessionError){say(sessionError.message,true);return}
+ if(session){
+  currentUser=session.user;
+  if(invitationFlow){
+   clearAuthCallbackUrl();
+   showInvitePasswordForm();
+   return;
+  }
+  try{await loadProfile()}catch(e){say(e.message,true)}
+  return;
+ }
+ if(invitationFlow){
+  say("No encontramos una sesión válida en esta invitación. El enlace pudo vencer o ya fue utilizado. Solicita que te envíen otra invitación.",true);
+  clearAuthCallbackUrl();
+ }
 }
 $("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();say("Verificando acceso…");
@@ -104,6 +154,24 @@ $("ownerForm").addEventListener("submit",async e=>{
  const {error:rpcError}=await supabase.rpc("bd_registrar_propietario");
  if(rpcError){say(rpcError.message,true);return}
  await loadProfile();
+});
+$("invitePasswordForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const password=$("invitePassword").value;
+ const confirmation=$("invitePasswordConfirm").value;
+ if(password.length<8){say("La contraseña debe tener al menos 8 caracteres.",true);return}
+ if(password!==confirmation){say("Las contraseñas no coinciden.",true);return}
+ if(!currentUser){say("La invitación no tiene una sesión válida. Solicita una nueva invitación.",true);return}
+ say("Guardando contraseña segura…");
+ const {data,error}=await supabase.auth.updateUser({password});
+ if(error){say(error.message,true);return}
+ currentUser=data.user||currentUser;
+ const {data:profile,error:profileError}=await supabase.from("bd_usuarios").select("id").eq("id",currentUser.id).maybeSingle();
+ if(profileError){say("La contraseña se guardó, pero no pudimos comprobar tu perfil: "+profileError.message,true);return}
+ if(!profile){say("La contraseña se guardó, pero no encontramos tu perfil de empleado. El administrador debe revisar tu invitación antes de entrar.",true);return}
+ say("Contraseña guardada. Abriendo tu acceso…");
+ invitationFlow=false;
+ try{await loadProfile()}catch(err){say("Tu contraseña quedó guardada, pero no se pudo abrir el panel: "+err.message,true)}
 });
 $("logoutBtn").addEventListener("click",async()=>{await supabase.auth.signOut();location.reload()});
 $("sideNav").addEventListener("click",async e=>{
@@ -315,7 +383,6 @@ async function horariosBarberos(){
  $("saveBarberHours").onclick=async()=>{const id=$("bhBarber").value;if(!id){alert("Registra primero un barbero.");return}const payload=[];for(let i=0;i<7;i++){const closed=$("bhRows").querySelector('[data-bh-closed="'+i+'"]').checked;const open=$("bhRows").querySelector('[data-bh-open="'+i+'"]').value;const close=$("bhRows").querySelector('[data-bh-close="'+i+'"]').value;if(!closed&&(!open||!close||close<=open)){alert("Revisa el horario de "+days[i]);return}payload.push({barbero_id:id,dia_semana:i,cerrado:closed,hora_inicio:closed?null:open,hora_fin:closed?null:close})}const {error}=await supabase.from("bd_barbero_horarios").upsert(payload,{onConflict:"barbero_id,dia_semana"});if(error)alert(error.message);else{alert("Horarios del barbero guardados.");render()}};
 }
 
-supabase.auth.onAuthStateChange((_event,session)=>{if(session&&!currentUser){currentUser=session.user;loadProfile().catch(e=>say(e.message,true))}});
 start();
 </script>
 </body>
