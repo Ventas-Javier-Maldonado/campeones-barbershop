@@ -59,6 +59,8 @@ async function loadProfile(){
  currentProfile=data;
  if(!data){
    $("loginForm").classList.add("hidden");$("ownerForm").classList.remove("hidden");
+   $("ownerPassword").required=!currentUser;
+   $("ownerPassword").parentElement.classList.toggle("hidden",!!currentUser);
    $("authNotice").textContent="La sesión está abierta, pero aún no existe un propietario. Solo el correo autorizado puede activar la cuenta maestra.";
    $("authScreen").classList.remove("hidden");$("appScreen").classList.add("hidden");
    return false;
