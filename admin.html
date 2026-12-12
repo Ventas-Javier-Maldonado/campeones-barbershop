@@ -8,7 +8,7 @@
 <style>
 :root{color-scheme:dark;--night:#080d1c;--panel:#101a36;--panel2:#172447;--blue:#0759e8;--gold:#ffd400;--gold2:#fff05a;--cream:#f8f4e9;--muted:#b8bfd1;--line:rgba(255,240,90,.2);--red:#ef5964}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0,rgba(7,89,232,.2),transparent 35%),var(--night);color:var(--cream);font:14px Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.topline{height:5px;background:linear-gradient(90deg,#2879ff,#fff05a 34%,#ffd400 67%,#ef3340)}.wrap{width:min(1320px,calc(100% - 36px));margin:auto}.head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:14px}.brand img{width:62px;height:62px;object-fit:cover;border:1px solid var(--gold);border-radius:50%}.brand strong{display:block;font:700 22px Georgia,serif;letter-spacing:.02em}.brand small{display:block;margin-top:5px;color:var(--gold2);font-size:9px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.head-actions{display:flex;align-items:center;gap:10px}.muted{color:var(--muted)}.btn{border:1px solid var(--gold);background:linear-gradient(110deg,#fff56a,#ffd400);color:#17120a;padding:11px 15px;font-weight:900;font-size:10px;letter-spacing:.1em;text-transform:uppercase;border-radius:2px}.btn.secondary{background:transparent;color:var(--gold2);border-color:var(--line)}.btn.danger{background:transparent;color:#ff9ba2;border-color:rgba(255,120,130,.4)}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding:24px 0 60px}.side{display:flex;flex-direction:column;gap:6px;align-self:start;position:sticky;top:16px}.side button{text-align:left;padding:13px 14px;border:1px solid transparent;background:transparent;color:#d1d8e8;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.side button.active,.side button:hover{border-color:var(--line);background:linear-gradient(100deg,rgba(7,89,232,.25),rgba(255,212,0,.04));color:var(--gold2)}.main{min-width:0}.title{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}.title h1{margin:0;font:700 clamp(30px,4vw,42px) Georgia,serif}.title p{margin:8px 0 0;color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.panel,.stat{border:1px solid var(--line);background:linear-gradient(145deg,rgba(23,36,71,.92),rgba(12,17,34,.98));padding:18px;min-width:0}.stat small{color:#aeb8d0;font-size:9px;font-weight:850;letter-spacing:.14em;text-transform:uppercase}.stat strong{display:block;margin-top:10px;color:var(--gold2);font:700 32px Georgia,serif}.panel h2{margin:0 0 15px;font:700 22px Georgia,serif}.panel p{color:var(--muted);font-size:12px;line-height:1.6}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field.full{grid-column:1/-1}.field label{color:#d7deed;font-size:10px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}.field input,.field select,.field textarea{width:100%;min-height:42px;border:1px solid rgba(255,255,255,.15);background:#080e20;color:var(--cream);padding:10px 11px;outline:none;border-radius:2px}.field textarea{min-height:76px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.tablewrap{overflow:auto;border:1px solid var(--line)}table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:12px 13px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;font-size:11px;vertical-align:middle}th{color:var(--gold2);font-size:9px;letter-spacing:.12em;text-transform:uppercase;background:rgba(7,89,232,.12)}td{color:#e4e8f0}.pill{display:inline-block;padding:5px 8px;border:1px solid var(--line);color:var(--gold2);font-size:9px;text-transform:uppercase}.notice{padding:12px 14px;border:1px solid var(--line);background:rgba(7,89,232,.13);color:#dce5fa;font-size:12px;line-height:1.6;margin-bottom:16px}.error{border-color:rgba(239,89,100,.5);color:#ffb3b8}.hidden{display:none!important}.auth{width:min(480px,calc(100% - 32px));margin:7vh auto;padding:26px;border:1px solid var(--line);background:linear-gradient(145deg,#172447,#0b1020);box-shadow:0 24px 70px #0008}.auth h1{font:700 32px Georgia,serif;margin:0 0 8px}.auth .brand{margin-bottom:22px}.auth form{display:grid;gap:12px}.auth .btn{width:100%;margin-top:6px}.tabs-mobile{display:none}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);font-size:12px}.foot{padding:18px 0;border-top:1px solid var(--line);color:#8490aa;font-size:10px;display:flex;justify-content:space-between;gap:10px}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.side button{padding:10px 8px;font-size:9px;text-align:center}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calendar-week{display:grid;grid-template-columns:repeat(7,minmax(160px,1fr));gap:10px;overflow-x:auto;padding-bottom:10px}.calendar-day{min-width:160px;border:1px solid var(--line);background:rgba(12,17,34,.7);padding:10px}.calendar-day-title{padding:8px;border-bottom:1px solid var(--line);color:var(--gold2);font-weight:900;text-transform:uppercase;font-size:10px}.calendar-week .panel{background:#101a36}@media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.side button{padding:10px 8px;font-size:9px;text-align:center}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.wrap{width:min(100% - 24px,1320px)}.head{padding:14px 0}.brand img{width:48px;height:48px}.brand strong{font-size:17px}.head-actions .muted{display:none}.layout{padding-top:14px}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.grid,.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.title{align-items:start;flex-direction:column}.panel{padding:14px}.foot{flex-direction:column}.auth{margin:4vh auto;padding:20px}}
 </style>
 </head>
@@ -37,7 +37,7 @@
 </header>
 <div class="wrap layout">
 <nav class="side" id="sideNav">
-  <button data-view="resumen" class="active">Resumen</button><button data-view="citas">Reservaciones</button><button data-view="asistencia">Asistencia</button><button data-view="sillones">Sillones</button><button data-view="inventario">Inventario</button><button data-view="ventas">Ventas</button><button data-view="servicios">Servicios y precios</button><button data-view="horarios-barberos">Horarios barberos</button><button data-view="barberos">Barberos</button><button data-view="horarios">Horarios</button><button data-view="promociones">Promociones</button><button data-view="galeria">Galería</button><button data-view="usuarios">Usuarios</button><button data-view="configuracion">Datos del negocio</button>
+  <button data-view="resumen" class="active">Resumen</button><button data-view="citas">Calendario</button><button data-view="notificaciones">Avisos WhatsApp</button><button data-view="asistencia">Asistencia</button><button data-view="sillones">Sillones</button><button data-view="inventario">Inventario</button><button data-view="ventas">Ventas</button><button data-view="servicios">Servicios y precios</button><button data-view="horarios-barberos">Horarios barberos</button><button data-view="barberos">Barberos</button><button data-view="horarios">Horarios</button><button data-view="promociones">Promociones</button><button data-view="galeria">Galería</button><button data-view="usuarios">Usuarios</button><button data-view="configuracion">Datos del negocio</button>
 </nav>
 <main id="main" class="main"></main>
 </div>
@@ -49,7 +49,7 @@ const SUPABASE_URL="https://ifynwsgnhkbsvywrmcls.supabase.co";
 const SUPABASE_KEY="sb_publishable_IaK_sfPGtWQu3OMVMcUXQA_6nna6E91";
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
-let currentUser=null, currentProfile=null, view="resumen", cache={};
+let currentUser=null, currentProfile=null, view="resumen", cache={}, waChannel=null;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const say=(msg,error=false)=>{ $("authMessage").textContent=msg; $("authMessage").classList.toggle("error",error); };
 const dateToday=()=>new Date().toLocaleDateString("en-CA",{timeZone:"America/Mexico_City"});
@@ -66,10 +66,16 @@ async function loadProfile(){
    return false;
  }
  if(!data.activo||!["propietario","administrador","encargado"].includes(data.rol)) throw new Error("Tu cuenta no tiene permisos administrativos.");
- if(data.rol==="encargado") $("sideNav").querySelectorAll('[data-view="usuarios"],[data-view="configuracion"],[data-view="servicios"],[data-view="promociones"],[data-view="galeria"]').forEach(b=>b.classList.add("hidden"));
+ if(data.rol==="encargado") $("sideNav").querySelectorAll('[data-view="usuarios"],[data-view="configuracion"],[data-view="servicios"],[data-view="promociones"],[data-view="galeria"],[data-view="barberos"],[data-view="horarios"]').forEach(b=>b.classList.add("hidden"));
  $("currentEmail").textContent=data.email+" · "+data.rol;
  $("authScreen").classList.add("hidden");$("appScreen").classList.remove("hidden");
  await render();
+ if(!waChannel){
+  waChannel=supabase.channel("campeones-wa-queue").on("postgres_changes",{event:"INSERT",schema:"public",table:"bd_notificaciones_whatsapp"},async()=>{
+   const {error}=await supabase.functions.invoke("campeones-enviar-whatsapp");
+   if(error) console.warn("Aviso WhatsApp pendiente de configuración:",error.message);
+  }).subscribe();
+ }
  return true;
 }
 async function start(){
@@ -109,6 +115,7 @@ async function render(){
  $("main").innerHTML='<div class="notice">Cargando información…</div>';
  if(view==="resumen") await resumen();
  if(view==="citas") await citas();
+ if(view==="notificaciones") await notificacionesWhatsapp();
  if(view==="asistencia") await asistencia();
  if(view==="sillones") await sillones();
  if(view==="inventario") await inventario();
@@ -136,17 +143,41 @@ async function resumen(){
  $("main").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{view=b.dataset.go;render()});
 }
 async function citas(){
- const [{data,error},{data:barbers}]=await Promise.all([
-  supabase.from("bd_citas").select("id,cliente_nombre,cliente_telefono,fecha,hora_inicio,hora_fin,estado,barbero_id,bd_servicios(nombre),bd_barberos(nombre)").order("fecha",{ascending:false}).order("hora_inicio",{ascending:true}).limit(150),
-  supabase.from("bd_barberos").select("id,nombre").eq("activo",true).order("orden")
+ const [{data:barbers},{data:configErrorless}]=await Promise.all([
+  supabase.from("bd_barberos").select("id,nombre").eq("activo",true).order("orden"),
+  supabase.from("bd_configuracion").select("whatsapp_numeros").eq("id",true).maybeSingle()
  ]);
- if(error){$("main").innerHTML=header("Reservaciones","Consulta y organiza las citas.")+'<div class="notice error">'+esc(error.message)+'</div>';return}
- const barberOptions='<option value="">Sin asignar</option>'+(barbers||[]).map(b=>'<option value="'+b.id+'">'+esc(b.nombre)+'</option>').join("");
- const rows=(data||[]).map(x=>'<tr><td>'+esc(x.fecha)+' '+esc(String(x.hora_inicio).slice(0,5))+'</td><td>'+esc(x.cliente_nombre)+'<br><span class="muted">'+esc(x.cliente_telefono)+'</span></td><td>'+esc(x.bd_servicios?.nombre||"Servicio")+'</td><td><select data-barber="'+x.id+'">'+barberOptions.replace('value="'+(x.barbero_id||"__none__")+'"','value="'+(x.barbero_id||"")+'" selected')+'</select></td><td><select data-state="'+x.id+'" class="state"><option '+(x.estado==="pendiente"?"selected":"")+' value="pendiente">Pendiente</option><option '+(x.estado==="confirmada"?"selected":"")+' value="confirmada">Confirmada</option><option '+(x.estado==="completada"?"selected":"")+' value="completada">Completada</option><option '+(x.estado==="no_asistio"?"selected":"")+' value="no_asistio">No asistió</option><option '+(x.estado==="cancelada"?"selected":"")+' value="cancelada">Cancelada</option></select></td></tr>');
- $("main").innerHTML=header("Reservaciones","Confirma, asigna barbero y actualiza las citas.")+table(["Fecha y hora","Cliente","Servicio","Barbero asignado","Estado"],rows);
- $("main").querySelectorAll(".state").forEach(s=>s.onchange=async()=>{const {error}=await supabase.from("bd_citas").update({estado:s.value}).eq("id",s.dataset.state);if(error)alert(error.message)});
- $("main").querySelectorAll("[data-barber]").forEach(s=>s.onchange=async()=>{const {error}=await supabase.from("bd_citas").update({barbero_id:s.value||null}).eq("id",s.dataset.barber);if(error)alert(error.message)});
+ const barberOptions='<option value="">Cualquier barbero</option>'+(barbers||[]).map(b=>'<option value="'+b.id+'">'+esc(b.nombre)+'</option>').join("");
+ $("main").innerHTML=header("Calendario de reservaciones","Consulta la semana y administra citas por barbero.")+'<div class="actions" style="margin:0 0 14px;align-items:end"><button id="weekBack" class="btn secondary">Semana anterior</button><button id="weekToday" class="btn secondary">Hoy</button><button id="weekNext" class="btn secondary">Semana siguiente</button><div class="field" style="min-width:180px"><label>Ir a fecha</label><input id="calendarDate" type="date" value="'+dateToday()+'"></div><button id="calendarWhatsApp" class="btn">Procesar avisos WhatsApp</button></div><div id="calendarNotice" class="notice">Cargando calendario…</div><div id="calendarWeek" class="calendar-week"></div>';
+ const fmt=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+ const load=async()=>{
+  const anchor=new Date($("calendarDate").value+"T12:00:00");
+  const start=new Date(anchor);start.setDate(anchor.getDate()-anchor.getDay());
+  const dates=Array.from({length:7},(_,i)=>{const d=new Date(start);d.setDate(start.getDate()+i);return d});
+  const first=fmt(dates[0]),last=fmt(dates[6]);
+  $("calendarNotice").textContent="Semana del "+dates[0].toLocaleDateString("es-MX")+" al "+dates[6].toLocaleDateString("es-MX");
+  const {data,error}=await supabase.from("bd_citas").select("id,cliente_nombre,cliente_telefono,fecha,hora_inicio,hora_fin,estado,barbero_id,bd_servicios(nombre),bd_barberos(nombre,foto_url)").gte("fecha",first).lte("fecha",last).order("fecha").order("hora_inicio");
+  if(error){$("calendarWeek").innerHTML='<div class="notice error">'+esc(error.message)+'</div>';return}
+  $("calendarWeek").innerHTML=dates.map(d=>{
+   const key=fmt(d),items=(data||[]).filter(x=>x.fecha===key);
+   const cards=items.map(x=>'<article class="panel" style="padding:10px;margin:8px 0"><strong style="color:var(--gold2)">'+esc(String(x.hora_inicio).slice(0,5))+'–'+esc(String(x.hora_fin).slice(0,5))+'</strong><div style="margin:5px 0;font-weight:800">'+esc(x.cliente_nombre)+'</div><div class="muted">'+esc(x.bd_servicios?.nombre||"Servicio")+' · '+esc(x.cliente_telefono)+'</div><div class="muted" style="margin:5px 0">'+esc(x.bd_barberos?.nombre||"Sin barbero asignado")+'</div><select data-cita-barber="'+x.id+'" style="width:100%;margin:5px 0;padding:8px;background:#080e20;color:white;border:1px solid var(--line)">'+barberOptions.replace('value="'+(x.barbero_id||"")+'"','value="'+(x.barbero_id||"")+'" selected')+'</select><select data-cita-state="'+x.id+'" style="width:100%;padding:8px;background:#080e20;color:white;border:1px solid var(--line)"><option value="pendiente" '+(x.estado==="pendiente"?"selected":"")+'>Pendiente</option><option value="confirmada" '+(x.estado==="confirmada"?"selected":"")+'>Confirmada</option><option value="completada" '+(x.estado==="completada"?"selected":"")+'>Terminada</option><option value="no_asistio" '+(x.estado==="no_asistio"?"selected":"")+'>No asistió</option><option value="cancelada" '+(x.estado==="cancelada"?"selected":"")+'>Cancelada</option></select></article>').join("");
+   return '<section class="calendar-day"><div class="calendar-day-title">'+d.toLocaleDateString("es-MX",{weekday:"short",day:"2-digit",month:"short"})+'</div>'+(cards||'<div class="empty" style="padding:14px;margin-top:8px">Sin citas</div>')+'</section>';
+  }).join("");
+  $("calendarWeek").querySelectorAll("[data-cita-state]").forEach(s=>s.onchange=async()=>{const {error}=await supabase.from("bd_citas").update({estado:s.value}).eq("id",s.dataset.citaState);if(error)alert(error.message);else load()});
+  $("calendarWeek").querySelectorAll("[data-cita-barber]").forEach(s=>s.onchange=async()=>{const {error}=await supabase.from("bd_citas").update({barbero_id:s.value||null}).eq("id",s.dataset.citaBarber);if(error)alert(error.message);else load()});
+ };
+ const shift=n=>{const d=new Date($("calendarDate").value+"T12:00:00");d.setDate(d.getDate()+n*7);$("calendarDate").value=fmt(d);load()};
+ $("weekBack").onclick=()=>shift(-1);$("weekNext").onclick=()=>shift(1);$("weekToday").onclick=()=>{$("calendarDate").value=dateToday();load()};$("calendarDate").onchange=load;
+ $("calendarWhatsApp").onclick=async()=>{const {data,error}=await supabase.functions.invoke("campeones-enviar-whatsapp");if(error){alert(error.message);return}alert("Avisos enviados: "+(data?.sent||0)+" · Con error: "+(data?.failed||0));};
+ await load();
 }
+async function notificacionesWhatsapp(){
+ const {data,error}=await supabase.from("bd_notificaciones_whatsapp").select("id,cita_id,numero,mensaje,estado,intentos,respuesta_proveedor,created_at,enviada_at").order("created_at",{ascending:false}).limit(100);
+ const rows=(data||[]).map(x=>'<tr><td>'+new Date(x.created_at).toLocaleString("es-MX")+'</td><td>'+esc(x.numero)+'</td><td>'+esc(x.mensaje).replace(/\n/g,"<br>")+'</td><td><span class="pill">'+esc(x.estado)+'</span></td><td>'+esc(x.respuesta_proveedor||"")+'</td></tr>');
+ $("main").innerHTML=header("Avisos WhatsApp","Los avisos se generan al recibir una nueva reservación.")+(error?'<div class="notice error">'+esc(error.message)+'</div>':'')+'<div class="actions"><button id="processWa" class="btn">Enviar avisos pendientes</button></div>'+table(["Fecha","Destino","Mensaje","Estado","Respuesta"],rows);
+ $("processWa").onclick=async()=>{const {data,error}=await supabase.functions.invoke("campeones-enviar-whatsapp");if(error){alert(error.message);return}alert("Enviados: "+(data?.sent||0)+" · Errores: "+(data?.failed||0));render()};
+}
+
 async function servicios(){
  const {data,error}=await supabase.from("bd_servicios").select("*").order("orden");
  const rows=(data||[]).map(x=>'<tr><td>'+esc(x.nombre)+'</td><td>'+esc(x.categoria)+'</td><td>'+(x.precio==null?"Por definir":"$"+x.precio)+'</td><td>'+x.duracion_minutos+' min</td><td><button class="btn secondary" data-edit="'+x.id+'">Editar</button> <button class="btn danger" data-toggle="'+x.id+'" data-active="'+x.activo+'">'+(x.activo?"Desactivar":"Activar")+'</button></td></tr>');
