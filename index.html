@@ -536,7 +536,7 @@
     }
 
     renderServices();
-    const localToday = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0,10);
+    const localToday = new Intl.DateTimeFormat("en-CA",{timeZone:"America/Mexico_City",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
     document.getElementById("bookingDate").min = localToday;
 
   </script>
@@ -613,7 +613,7 @@
       if(!barberResult.error) { barbers=barberResult.data||[]; renderBarbers(); }
       if(!barbers.length) barberChoices.innerHTML='<div class="muted">El equipo se está preparando. Contacta a la barbería para reservar.</div>';
     }
-    const localToday=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+    const localToday=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Mexico_City",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
     dateInput.min=localToday;
     function renderBarbers(){
       const cards=['<button type="button" class="barber-choice '+(!selectedBarberId?'selected':'')+'" data-barber=""><span class="barber-placeholder">★</span><strong>Cualquier barbero</strong><small>El primero disponible</small></button>'];
