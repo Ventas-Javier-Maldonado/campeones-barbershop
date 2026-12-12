@@ -90,3 +90,5 @@
 - [ ] Se prueban los flujos en PC y en ambos celulares.
 - [ ] Se revisan permisos de propietario, encargado, barbero y recepcionista.
 - [ ] Se verifica que los datos internos y las claves privadas no sean accesibles desde el menú público.
+- [ ] Se confirma que anon y authenticated no tengan privilegios TRUNCATE, REFERENCES ni TRIGGER sobre tablas públicas.
+- [ ] Se confirma que anon no pueda consumir secuencias internas.
