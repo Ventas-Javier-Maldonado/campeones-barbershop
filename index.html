@@ -245,7 +245,7 @@
       .promo-section { padding: 10px 0 42px; }
       .promo-intro { display: block; max-width: calc(100% - 50px); margin-bottom: 14px; padding-right: 0; }
       .promo-intro p { margin-top: 6px; }
-      .promo-grid { grid-template-columns: minmax(0,190px); justify-content: center; }
+      .promo-grid { grid-template-columns: repeat(2,minmax(0,1fr)); justify-content: stretch; gap: 12px; }
       .promo-card:nth-child(1), .promo-card:nth-child(2) { grid-column: auto; }
 
       .section { padding: 66px 0; }
@@ -255,8 +255,8 @@
       .service-index { margin-bottom: 15px; }
       .service-card h3 { min-height: 0; }
       .gallery-heading { margin-top: 52px; }
-      .gallery-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
-      .gallery-item { min-height: 155px; }
+      .gallery-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+      .gallery-item { min-height: 0; aspect-ratio: 4 / 5; }
       .gallery-caption { padding: 34px 9px 10px; font-size: 8px; }
       .gallery-caption small { font-size: 7px; }
       .booking { padding: 65px 0; }
