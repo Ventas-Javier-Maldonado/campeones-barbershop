@@ -44,9 +44,10 @@ jobs:
       - name: Prepare Capacitor project
         shell: bash
         run: |
-          mkdir -p www
+          mkdir -p www assets
           cp index.html admin.html asistencia.html qr-asistencia.html manifest.webmanifest sw.js www/
           cp -R images videos www/
+          cp images/campeones-app-512.png assets/logo.png
           cat > package.json <<'EOF'
           {
             "name": "campeones-barber-shop-android",
@@ -66,11 +67,12 @@ jobs:
           }
           EOF
           npm install --no-audit --no-fund @capacitor/core@7 @capacitor/android@7
-          npm install --no-audit --no-fund --save-dev @capacitor/cli@7
+          npm install --no-audit --no-fund --save-dev @capacitor/cli@7 @capacitor/assets
 
-      - name: Generate Android project
+      - name: Generate Android project and branded assets
         run: |
           npx cap add android
+          npx capacitor-assets generate --android --iconBackgroundColor '#080d1c' --splashBackgroundColor '#080d1c' --logoSplashScale 0.28
           npx cap sync android
 
       - name: Build debug APK
